@@ -251,7 +251,7 @@ function render(){
   }
   // today
   const today=Date.now();
-  if(today>=va&&today<=vb){ const x=X(today); E("line",{x1:x,x2:x,y1:T-6,y2:base,stroke:"var(--now)","stroke-width":2,"stroke-dasharray":"4 3"}); E("text",{x:x+4,y:T-8,style:"fill:var(--now)"},"сегодня"); }
+  if(today>=va&&today<=vb){ const x=X(today); E("line",{x1:x,x2:x,y1:T-6,y2:base,stroke:"var(--now)","stroke-width":2,"stroke-dasharray":"4 3"}); const th=E("line",{x1:x,x2:x,y1:T-6,y2:base,stroke:"transparent","stroke-width":12,"pointer-events":"stroke"}); th.dataset.tip="Сегодня · "+ru(new Date(today).toISOString().slice(0,10)); }
   // events
   const nRows = labels ? 10 : 4, step = labels ? 21 : 16;
   const used=Array.from({length:nRows},()=>[]); let maxY=base+40;
