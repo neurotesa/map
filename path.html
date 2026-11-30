@@ -78,7 +78,7 @@ svg .lbl{fill:var(--fg);font-family:var(--body);font-size:11.5px}
     <p class="sub">январь 2021 – январь 2038 · натальная карта 6.04.1992, 00:28, Тараз · матрица судьбы</p>
   </header>
 
-  <div class="legend" id="legend"><button type="button" class="tg" data-k="sa" aria-pressed="true"><i class="sw" style="background:var(--heavy)"></i>Сатурн — давление, ограничения</button><button type="button" class="tg" data-k="ne" aria-pressed="true"><i class="sw" style="background:var(--nep)"></i>Нептун — туман, неясность</button><button type="button" class="tg" data-k="pl" aria-pressed="true"><i class="sw" style="background:var(--plu)"></i>Плутон — кризис, перестройка</button><button type="button" class="tg" data-k="lu" aria-pressed="true"><i class="sw" style="background:var(--luck)"></i>Удача: Юпитер и мягкие касания</button><button type="button" class="tg" data-k="ch" aria-pressed="true"><i class="sw" style="background:var(--chg)"></i>Перемены: Уран, затмения</button><button type="button" class="tg" data-k="win" aria-pressed="true"><i class="sw" style="background:var(--now)"></i>Окна: работа, дом, партнёр</button><button type="button" class="tg" data-k="ev" aria-pressed="true"><i class="sw" style="background:var(--muted);width:10px;height:10px;border-radius:50%"></i>События под графиком</button></div><div class="legend" style="margin-top:-14px;font-size:13px;color:var(--muted)"><span><i class="sw" style="background:var(--now)"></i>окно работы</span><span><i class="sw" style="background:var(--home)"></i>окно переезда и дома</span><span><i class="sw" style="background:var(--love)"></i>окно встречи партнёра</span><span><i class="sw" style="background:var(--luck);width:10px;height:10px;border-radius:50%"></i>самые удачные дни</span><span><i class="sw" style="background:var(--heavy);width:10px;height:10px;border-radius:50%"></i><i class="sw" style="background:var(--nep);width:10px;height:10px;border-radius:50%;margin-left:-2px"></i><i class="sw" style="background:var(--plu);width:10px;height:10px;border-radius:50%;margin-left:-2px"></i>самые тяжёлые дни (Сатурн, Нептун, Плутон)</span></div>
+  
   <p class="note">Первая полоса — матрица, личный год (с 6 апреля, считается: 6 + 4 + сумма цифр года). Вторая — матрица, возрастной аркан с возрастной линии на картинке матрицы (у него свои даты). Наведите на полосу или нажмите на неё, чтобы прочитать подробное описание.</p>
 
   <div class="zoom">
@@ -89,7 +89,7 @@ svg .lbl{fill:var(--fg);font-family:var(--body);font-size:11.5px}
   <div class="years" id="years"></div>
   <div class="chart" id="chart"><svg id="svg" viewBox="0 0 960 330" role="img" aria-label="Шкала тяжести, удачи и перемен с 2021 по 2037 год"></svg></div>
   <input type="range" id="pos" min="0" max="1000" value="0" aria-label="Положение на шкале времени">
-  <p class="note" style="margin-top:-12px">Тяните график мышью или пальцем, крутите колесо с Ctrl или сводите пальцы, чтобы менять масштаб. Нажмите на год — покажу его целиком.</p>
+  <div class="legend" id="legend"><button type="button" class="tg" data-k="sa" aria-pressed="true"><i class="sw" style="background:var(--heavy)"></i>Сатурн — давление, ограничения</button><button type="button" class="tg" data-k="ne" aria-pressed="true"><i class="sw" style="background:var(--nep)"></i>Нептун — туман, неясность</button><button type="button" class="tg" data-k="pl" aria-pressed="true"><i class="sw" style="background:var(--plu)"></i>Плутон — кризис, перестройка</button><button type="button" class="tg" data-k="lu" aria-pressed="true"><i class="sw" style="background:var(--luck)"></i>Удача: Юпитер и мягкие касания</button><button type="button" class="tg" data-k="ch" aria-pressed="true"><i class="sw" style="background:var(--chg)"></i>Перемены: Уран, затмения</button><button type="button" class="tg" data-k="win" aria-pressed="true"><i class="sw" style="background:var(--now)"></i>Окна: работа, дом, партнёр</button><button type="button" class="tg" data-k="ev" aria-pressed="true"><i class="sw" style="background:var(--muted);width:10px;height:10px;border-radius:50%"></i>События под графиком</button></div><div class="legend" style="margin-top:-10px;font-size:13px;color:var(--muted)"><span><i class="sw" style="background:var(--now)"></i>окно работы</span><span><i class="sw" style="background:var(--home)"></i>окно переезда и дома</span><span><i class="sw" style="background:var(--love)"></i>окно встречи партнёра</span><span><i class="sw" style="background:var(--luck);width:10px;height:10px;border-radius:50%"></i>самые удачные дни</span><span><i class="sw" style="background:var(--heavy);width:10px;height:10px;border-radius:50%"></i><i class="sw" style="background:var(--nep);width:10px;height:10px;border-radius:50%;margin-left:-2px"></i><i class="sw" style="background:var(--plu);width:10px;height:10px;border-radius:50%;margin-left:-2px"></i>самые тяжёлые дни (Сатурн, Нептун, Плутон)</span></div>
 
   <div class="summary">
     <div class="card"><div class="k">2021–2024</div><div class="v" style="color:var(--luck)">Рост и перемены</div><p>Юпитер на IC (март 2022) и на Десценденте (май 2024), Юпитер на Венере и Меркурии (2022), возвращение Сатурна в феврале 2022, Уран на Луне (2022–2023), Сатурн на IC (май 2024 – январь 2025), в 2024 Нептун подходит к Венере.</p></div>
@@ -143,7 +143,7 @@ const NS="http://www.w3.org/2000/svg", svg=document.getElementById("svg"), chart
 const DAY=864e5, T0=Date.parse("2021-01-01"), T1=Date.parse("2038-02-01"), YEAR=365.2425*DAY;
 const P=s=>Date.parse(s);
 const CT=DATA.curve.map(r=>P(r[0]));
-let va=T0, vb=T1;
+let va=T0, vb=T1, GEO={L:54,R:14,W:900};
 const ON={sa:true,ne:true,pl:true,lu:true,ch:true,win:true,ev:true};
 document.querySelectorAll("#legend button.tg").forEach(bt=>bt.onclick=()=>{const k=bt.dataset.k;ON[k]=!ON[k];bt.setAttribute("aria-pressed",String(ON[k]));render();});
 const ru=s=>`${+s.slice(8)} ${MON[+s.slice(5,7)-1]} ${s.slice(0,4)}`;
@@ -227,13 +227,17 @@ function render(){
   // curves
   let i0=0; while(i0<CT.length-1&&CT[i0]<va-2*DAY)i0++; let i1=i0; while(i1<CT.length-1&&CT[i1]<vb+2*DAY)i1++;
   const stepN=Math.max(1,Math.floor((i1-i0)/(W*1.5)));
-  function area(idx,color,soft){
+  const hits=[];
+  function area(idx,color,soft,name){
     const pts=[]; for(let i=i0;i<=i1;i+=stepN) pts.push([X(CT[i]),base-DATA.curve[i][idx]*(H-8)]);
     const d="M"+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L");
-    E("path",{d:d+`L${pts[pts.length-1][0]},${base}L${pts[0][0]},${base}Z`,fill:soft});
-    E("path",{d,fill:"none",stroke:color,"stroke-width":2,"stroke-linejoin":"round"});
+    E("path",{d:d+`L${pts[pts.length-1][0]},${base}L${pts[0][0]},${base}Z`,fill:soft,"pointer-events":"none"});
+    E("path",{d,fill:"none",stroke:color,"stroke-width":2,"stroke-linejoin":"round","pointer-events":"none"});
+    hits.push([d,idx,name]);
   }
-  if(ON.lu)area(4,"var(--luck)","var(--luck-soft)"); if(ON.ne)area(2,"var(--nep)","var(--nep-soft)"); if(ON.pl)area(3,"var(--plu)","var(--plu-soft)"); if(ON.sa)area(1,"var(--heavy)","var(--heavy-soft)"); if(ON.ch)area(5,"var(--chg)","var(--chg-soft)");
+  if(ON.lu)area(4,"var(--luck)","var(--luck-soft)","Удача: Юпитер и мягкие касания"); if(ON.ne)area(2,"var(--nep)","var(--nep-soft)","Нептун — туман, неясность"); if(ON.pl)area(3,"var(--plu)","var(--plu-soft)","Плутон — кризис, перестройка"); if(ON.sa)area(1,"var(--heavy)","var(--heavy-soft)","Сатурн — давление, ограничения"); if(ON.ch)area(5,"var(--chg)","var(--chg-soft)","Перемены: Уран, затмения");
+  for(const [d,idx,name] of hits){ const hp=E("path",{d,fill:"none",stroke:"transparent","stroke-width":12,"pointer-events":"stroke"}); hp.dataset.line=idx; hp.dataset.name=name; }
+  GEO={L,R,W};
   // green dots
   for(const [d,t,v,hv] of DOTS){ const tt=P(d); if(tt<va||tt>vb||!ON.lu)continue;
     const x=X(tt), y=base-Math.max(v,.06)*(H-8);
@@ -288,7 +292,13 @@ let drag=null, pinch=null;
 chart.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")return;drag={x:e.clientX,a:va,b:vb};chart.classList.add("drag");chart.setPointerCapture(e.pointerId);});
 chart.addEventListener("pointermove",e=>{
   if(drag){const dx=(e.clientX-drag.x)/chart.clientWidth*(drag.b-drag.a);va=drag.a-dx;vb=drag.b-dx;render();return;}
-  const t=e.target.dataset&&e.target.dataset.tip;
+  let t=e.target.dataset&&e.target.dataset.tip;
+  if(!t&&e.target.dataset&&e.target.dataset.line){
+    const r=svg.getBoundingClientRect(), sx=(e.clientX-r.left)*svg.viewBox.baseVal.width/r.width;
+    const tt=va+(sx-GEO.L)/(GEO.W-GEO.L-GEO.R)*(vb-va); let k=Math.round((tt-T0)/DAY); k=Math.max(0,Math.min(CT.length-1,k));
+    const v=DATA.curve[k][+e.target.dataset.line];
+    t=`${e.target.dataset.name}\n${ru(DATA.curve[k][0])} · сила ${Math.round(v*100)}%`;
+  }
   if(t){tip.textContent=t;tip.style.whiteSpace="pre-line";tip.style.display="block";tip.style.left=Math.min(innerWidth-310,e.clientX+12)+"px";tip.style.top=(e.clientY+14)+"px";}
   else tip.style.display="none";
 });
