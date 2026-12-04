@@ -39,7 +39,7 @@ th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);verti
 .rank{counter-reset:r;list-style:none;padding:0} .rank li{display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:rgba(127,140,180,.08);border-radius:12px;margin:8px 0}
 .rank li span{color:var(--muted);font-size:14.5px}
 .pc{background:rgba(127,140,180,.08);border-radius:12px;padding:12px 14px;margin:10px 0}.pc h4{margin:0 0 4px;font-size:15.5px;font-weight:600}.pc .where{font-size:13px;color:var(--muted);margin-bottom:6px}.pc .asp{margin:8px 0 0;font-size:14.5px}
-.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}.sf label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}.sf input,.sf select{font:inherit;font-size:14px;color:var(--fg);background:#0e1424;border:1px solid var(--line);border-radius:8px;padding:7px 8px}.sf button{font:inherit;font-size:14px;background:var(--accent);color:#1b1404;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:500}.err{color:var(--minus);font-size:13px}.syn li.good::marker{color:var(--plus)}.syn li.bad::marker{color:var(--minus)}.syn li.mid::marker{color:var(--accent)}.syn .o{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:4px}.syn li{margin:5px 0}
+.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}.sf label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}.sf input,.sf select{font:inherit;font-size:14px;color:var(--fg);background:#0e1424;border:1px solid var(--line);border-radius:8px;padding:7px 8px}.sf button{font:inherit;font-size:14px;background:var(--accent);color:#1b1404;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:500}.pc p.big{font-size:18px;margin:2px 0 8px}.pc p{margin:6px 0;line-height:1.5}.pc .muted{font-size:12.5px;color:var(--muted)}.err{color:var(--minus);font-size:13px}.syn li.good::marker{color:var(--plus)}.syn li.bad::marker{color:var(--minus)}.syn li.mid::marker{color:var(--accent)}.syn .o{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:4px}.syn li{margin:5px 0}
 </style></head><body>
 <style>.tabs{display:flex;gap:4px;max-width:1240px;margin:0 auto 14px;padding:4px;border-radius:10px;background:rgba(127,127,140,.14);width:fit-content;font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}.tabs a{padding:7px 14px;border-radius:7px;font-size:14px;font-weight:500;color:inherit;opacity:.7;text-decoration:none}.tabs a:hover{opacity:1}.tabs a[aria-current]{opacity:1;background:rgba(127,127,140,.28)}</style><nav class="tabs"><a href="index.html">Мой путь</a><a href="globe.html">Глобус</a><a href="profile.html" aria-current="page">Профиль</a></nav>
 <div class="wrap">
@@ -117,6 +117,46 @@ function aspText(h,m,ang){
   return t==2?`его сфера «${MEAN[h]}» спорит с твоей сферой «${MEAN[m]}»`:t==0?`его сфера «${MEAN[h]}» сливается с твоей сферой «${MEAN[m]}»: сильно, но без дистанции`:`его сфера «${MEAN[h]}» помогает твоей сфере «${MEAN[m]}»`;
 }
 function houseOf(lon,cusps){for(let i=0;i<12;i++){const a=cusps[i],b=cusps[(i+1)%12];if(((lon-a+360)%360)<((b-a+360)%360))return i+1;}return 12;}
+
+const TX={
+'Притяжение и страсть':{g:'между вами сильное притяжение — тянет друг к другу физически, легко флиртовать и разжигать интерес',b:'притяжение сильное, но идёт через столкновения: ревность, обиды, борьба желаний',m:'притяжение есть, но неровное — то вспыхивает, то задевает',n:'мгновенной химии нет — интерес скорее вырастет из общения и времени'},
+'Чувства и быт':{g:'рядом друг с другом спокойно, вы чувствуете настроение друг друга, и общий быт складывается без усилий',b:'эмоционально вы на разных волнах: разные ритмы, обиды на мелочи, в быту трудно подстроиться',m:'эмоционально бывает и тепло, и холодно — уют есть, но обиды тоже',n:'эмоциональная близость не дана сразу, её придётся выращивать'},
+'Понимание и общение':{g:'легко разговаривать и договариваться, понимаете друг друга с полуслова',b:'вы по-разному думаете и формулируете, поэтому часты недопонимания и споры на словах',m:'разговаривать интересно, но иногда слова друг друга задевают'},
+'Судьба и узнавание':{g:'встреча ощущается неслучайной — он во многом похож на тот тип партнёра, который тебе подходит',b:'узнавание сильное, но манеры друг друга раздражают',m:'чувство «своего человека» есть, но с трением'},
+'Надёжность и будущее':{g:'у союза есть потенциал надолго: появляется ответственность, планы и общий рост',b:'в отношениях может появляться холод, критика, чувство долга вместо радости или завышенные ожидания друг от друга',m:'серьёзность есть, но она бывает тяжёлой — надёжность через рамки'},
+'Глубина, свобода и иллюзии':{g:'в паре есть глубина и свежесть, вы встряхиваете и меняете друг друга к лучшему',b:'есть риск контроля, иллюзий или внезапных поворотов — отношения могут быть нестабильными',m:'связь глубокая и меняющая, но местами непредсказуемая'},
+'Характеры и цели':{g:'характеры дополняют друг друга, вы поддерживаете цели друг друга',b:'оба с характером — возможна борьба за главенство',m:'характеры то поддерживают, то соперничают'}};
+function summary(ASP,P,d,full,QE,hits,nm){
+  const sc={};for(const a of ASP){const t=sc[a.theme]||(sc[a.theme]={g:0,b:0});if(a.kind=='good')t.g+=a.w;else if(a.kind=='bad')t.b+=a.w;else{t.g+=a.w*.5;t.b+=a.w*.5;}}
+  let G=0,B=0;for(const k in sc){G+=sc[k].g;B+=sc[k].b;}
+  let pct=Math.round(50+45*(G-B)/(G+B+1.5)); if(hits.length) pct+=4; pct=Math.max(15,Math.min(95,pct));
+  const cls=k=>{const t=sc[k];if(!t)return 'n';return t.g>=t.b*1.6?'g':t.b>=t.g*1.6?'b':'m';};
+  const order=Object.keys(TX);
+  const plus=order.filter(k=>cls(k)=='g').sort((a,b)=>sc[b].g-sc[a].g);
+  const minus=order.filter(k=>cls(k)=='b').sort((a,b)=>sc[b].b-sc[a].b);
+  const mixed=order.filter(k=>cls(k)=='m');
+  const cap=x=>x[0].toUpperCase()+x.slice(1);
+  const join=a=>a.map((x,i)=>i?x[0].toUpperCase()+x.slice(1):x).join('. ');
+  const lvl=pct>=75?'очень высокая':pct>=62?'хорошая':pct>=48?'средняя':pct>=35?'непростая':'низкая';
+  const kind=pct>=62?(minus.length?'Это союз, в котором больше лёгкого, чем трудного, но идеальным его не назовёшь.':'Это лёгкий и тёплый союз, в котором трудностей немного.'):pct>=48?'Это живой союз, где лёгкое и трудное примерно уравновешены: многое будет зависеть от того, как вы договоритесь.':'Это яркая, но затратная связь: тянуть друг к другу может сильно, а жить вместе будет непросто.';
+  const out=[`<p class="big"><b>Совместимость: ${pct}% — ${lvl}.</b></p><p>${kind}</p>`];
+  if(plus.length) out.push(`<p><b>Что даётся легко.</b> ${cap(join(plus.map(k=>TX[k].g)))}.</p>`);
+  if(mixed.length) out.push(`<p><b>Где по-разному.</b> ${cap(join(mixed.map(k=>TX[k].m)))}.</p>`);
+  if(minus.length) out.push(`<p><b>Что будет сложно.</b> ${cap(join(minus.map(k=>TX[k].b)))}.</p>`);
+  const miss=['Притяжение и страсть','Чувства и быт'].filter(k=>!sc[k]).map(k=>TX[k].n);
+  if(miss.length) out.push(`<p>${cap(miss.join('; '))}.</p>`);
+  // houses
+  const hs=[];const H=n=>houseOf(P[n],d.cusps);
+  if(['Венера','Луна','Солнце'].some(n=>[5,7].includes(H(n)))) hs.push('он естественно вписывается в твою личную жизнь — его легко воспринимать как партнёра, а не просто знакомого');
+  if(['Луна','Венера','Юпитер'].some(n=>H(n)==4)) hs.push('с ним легко представить общий дом и семью');
+  if(H('Сатурн')==7||H('Сатурн')==5) hs.push('с его стороны вероятны серьёзные намерения, но и тяжесть, рамки в отношениях');
+  if(['Марс','Плутон'].some(n=>H(n)==8)||['Солнце','Венера'].some(n=>H(n)==8)) hs.push('связь затрагивает глубокую близость и общие деньги — здесь и сильнее всего притягивает, и острее всего конфликтует');
+  if(['Уран','Нептун'].some(n=>H(n)==7)) hs.push('в партнёрстве с ним мало предсказуемости: либо свобода и вдохновение, либо туман и неопределённость');
+  if(hs.length) out.push(`<p><b>Какое место он занимает в твоей жизни.</b> ${cap(join(hs))}.</p>`);
+  out.push(`<p><b>По матрице</b> смысл вашего союза — ${d.arc[QE][0]}: ${d.arc[QE][1]}. Если пара не справляется с этой задачей, выходит минус: ${d.arc[QE][2]}.${hits.length?' Его числа совпадают с твоими точками любви — по матрице это знак «своего» человека.':''}</p>`);
+  out.push(`<p class="muted">Процент — моя сводка по аспектам и матрице, а не проверенная мера: астрология не доказанное знание.</p>`);
+  return out.join('');
+}
 function synInit(d){
   const el=document.getElementById('syn'); if(!el) return;
   el.innerHTML=`<div class="pc"><div class="sf">
@@ -153,7 +193,7 @@ function synInit(d){
         let kind=(ang==90||ang==180)?'bad':'good'; if(h=='Юпитер') kind='good'; if(['Сатурн','Плутон'].includes(h)&&ang==0) kind='mid'; if(h=='Уран'&&ang==0) kind='mid'; if(h=='Нептун'&&ang==0) kind='mid';
         const vb={0:['стоит на',1],60:['мягко поддерживает',0],90:['в напряжении с',2],120:['поддерживает',0],180:['напротив',3]}[ang];
         const theme=THEME.find(([n,f])=>f(h,mp))[0];
-        ASP.push({o,h,mp,ang,kind,theme,txt:`<li class="${kind}"><b>Его ${HIS[h]} ${vb[0]} ${MY[mp][vb[1]]}</b> <span class="o">${o<1?'точно':o<3?'сильно':'слабее'}</span> — ${aspText(h,mp,ang)}</li>`});
+        ASP.push({o,w:Math.max(.15,1-o/(orb+.5))*(['Солнце','Луна','Венера','Марс','Асц','Дсц'].includes(mp)||['Венера','Марс','Луна','Солнце'].includes(h)?1.3:1),h,mp,ang,kind,theme,txt:`<li class="${kind}"><b>Его ${HIS[h]} ${vb[0]} ${MY[mp][vb[1]]}</b> <span class="o">${o<1?'точно':o<3?'сильно':'слабее'}</span> — ${aspText(h,mp,ang)}</li>`});
       }}}
     ASP.sort((a,b)=>a.o-b.o);
     const cnt=k=>ASP.filter(a=>a.kind==k).length;
@@ -179,8 +219,7 @@ function synInit(d){
      <div class="pc"><h4>Матрица пары</h4><div class="where">точки двух матриц сложены попарно</div><ul class="asp">
       ${card(QE,'смысл союза',A[QE][1]+'; минус: '+A[QE][2])}${card(QA,'какими вас видят со стороны')}${card(QB,'общая цель и таланты пары')}${card(QC,'материальная задача пары',d.arcmoney[QC])}${card(QD,'урок пары',A[QD][2]+' → '+A[QD][1])}
       ${card(QM,'деньги пары',d.arcmoney[QM])}${card(QL,'чувства в паре',d.arclove[QL])}</ul></div>`;
-    const top=ASP.slice(0,3).map(a=>a.txt).join('');
-    $('s-res').innerHTML=`<section class="sec"><h3>Итог — ${nm}</h3><div class="pc"><h4>${verdict}</h4><div class="where">поддержка: ${g} · трение: ${b} · сложные (сила и риск одновременно): ${md}${full?'':' · без времени и города не считаются его Асцендент и его дома'}</div><p><b>Самые сильные связи:</b></p><ul class="asp syn">${top}</ul></div></section>
+    $('s-res').innerHTML=`<section class="sec"><h3>Итог — ${nm}</h3><div class="pc">${summary(ASP,P,d,full,QE,hits,nm)}</div></section>
      <section class="sec"><h3>1. Синастрия по темам</h3>${thHtml||'<p>Точных связей нет.</p>'}</section>
      <section class="sec"><h3>2. Его планеты в твоих домах</h3><div class="pc"><h4>Куда он приходит в твою жизнь</h4><div class="where">по твоим домам (Плацидус)</div><ul class="asp syn">${ov}</ul></div>${ov2}</section>
      <section class="sec"><h3>3. Матрица</h3>${mxHtml}</section>`;
