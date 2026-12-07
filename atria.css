@@ -1,0 +1,60 @@
+/* Atria — общая оболочка: боковое меню, лавандовая палитра, Manrope. Подключается после стилей страницы и переопределяет их переменные. */
+:root{
+  --a-ink:#3B2E7A; --a-mut:#7A6CC0; --a-bg:#EEEAFF; --a-in:#F6F4FF; --a-line:#E4DEF8; --a-card:#FFFFFF; --a-acc:#7A63E8;
+  --bg:var(--a-bg); --surface:var(--a-card); --panel:var(--a-card); --line:var(--a-line); --fg:var(--a-ink); --muted:var(--a-mut);
+  --accent:var(--a-acc); --plus:#2FA06A; --minus:#E0659B; --border:#CFC6F2;
+  --heavy:#7A63E8; --heavy-soft:rgba(122,99,232,.16); --nep:#8FA8FF; --nep-soft:rgba(143,168,255,.18); --plu:#4B3A9E; --plu-soft:rgba(75,58,158,.14);
+  --luck:#F2A65A; --luck-soft:rgba(242,166,90,.2); --chg:#FF7AB8; --chg-soft:rgba(255,122,184,.16);
+  --now:#5B6BE8; --home:#2FA89E; --love:#E0659B; --matrix:#C08A2E; --retro:#B3A8E6; --retro-soft:rgba(179,168,230,.18);
+  --display:"Manrope",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+html,body{background:var(--a-bg);color:var(--a-ink)}
+@media (min-width:901px){body{background:linear-gradient(to right,var(--a-card) 251px,var(--a-line) 251px,var(--a-line) 252px,var(--a-bg) 252px)}}
+body{margin:0;padding:0!important;font-family:var(--body);display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh;-webkit-font-smoothing:antialiased}
+body>.wrap{grid-column:2;width:100%;max-width:1120px;margin:0 auto;padding:36px 44px 64px;box-sizing:border-box}
+
+/* боковое меню */
+.side{grid-column:1;grid-row:1/span 9;position:sticky;top:0;height:100vh;box-sizing:border-box;overflow-y:auto;background:var(--a-card);border-right:1px solid var(--a-line);padding:26px 16px 20px;display:flex;flex-direction:column;gap:22px;font-family:var(--body)}
+.side .brand{display:flex;align-items:center;gap:10px;padding:0 10px;color:var(--a-ink);text-decoration:none}
+.side .brand i{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#7A63E8,#FF7AB8);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:15px}
+.side .brand b{font-weight:800;font-size:19px;letter-spacing:-.02em}
+.side .me{display:flex;align-items:center;gap:10px;background:var(--a-in);border-radius:14px;padding:10px 12px}
+.side .me .av{width:34px;height:34px;border-radius:50%;background:#DCD3FF;color:var(--a-ink);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.side .me b{display:block;font-size:14px;font-weight:700;line-height:1.2}
+.side .me span{display:block;font-size:12px;color:var(--a-mut);line-height:1.3}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side .grp{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A79CD8;padding:14px 12px 6px}
+.side nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;color:var(--a-mut);text-decoration:none;font-size:14.5px;font-weight:600}
+.side nav a::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35;flex:none}
+.side nav a:hover{background:var(--a-in);color:var(--a-ink)}
+.side nav a[aria-current="page"]{background:var(--a-bg);color:var(--a-ink)}
+.side nav a[aria-current="page"]::before{background:var(--a-acc);opacity:1}
+.side nav a:focus-visible{outline:2px solid var(--a-acc);outline-offset:1px}
+.side .foot{margin-top:auto;font-size:12px;color:#A79CD8;padding:0 12px}
+
+/* заголовки и карточки */
+h1{font-family:var(--display)!important;font-weight:800!important;letter-spacing:-.025em;color:var(--a-ink)}
+h2,h3,h4{font-family:var(--display);color:var(--a-ink)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--a-mut);margin:0 0 6px}
+.sub,.birth{font-family:var(--body)!important;font-size:14px!important;color:var(--a-mut)!important}
+.birth b{color:var(--a-ink)!important}
+.card,.chart,.panel,.info,.pic{border-color:transparent!important;box-shadow:0 1px 2px rgba(59,46,122,.04),0 8px 24px rgba(59,46,122,.06)}
+.card{border-radius:18px!important;padding:16px 18px!important}
+.chart{border-radius:22px!important}
+button{font-family:var(--body)}
+[hidden]{display:none!important}
+
+@media (max-width:900px){
+  body{display:block}
+  body>.wrap{padding:18px 16px 48px}
+  .side{position:sticky;top:0;z-index:20;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--a-line);padding:12px 0 10px;gap:10px}
+  .side .brand{padding:0 16px}
+  .side .me,.side .grp,.side .foot{display:none}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding:0 16px;scrollbar-width:none}
+  .side nav::-webkit-scrollbar{display:none}
+  .side nav a{white-space:nowrap;background:var(--a-in);padding:7px 12px;font-size:13.5px}
+  .side nav a::before{display:none}
+  .side nav a[aria-current="page"]{background:var(--a-ink);color:#fff}
+}
+@media print{.side{display:none}body{display:block}}

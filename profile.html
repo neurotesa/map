@@ -6,7 +6,7 @@
 <title>Профиль</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{--bg:#0b0f1a;--panel:#141b2d;--line:#26304a;--fg:#e8ebf4;--muted:#8d97b3;--accent:#f5c35b;--plus:#5fd39a;--minus:#ff8a7a;
 --display:"Unbounded","Trebuchet MS",system-ui,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
@@ -41,14 +41,45 @@ th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);verti
 .pc{background:rgba(127,140,180,.08);border-radius:12px;padding:12px 14px;margin:10px 0}.pc h4{margin:0 0 4px;font-size:15.5px;font-weight:600}.pc .where{font-size:13px;color:var(--muted);margin-bottom:6px}.pc .asp{margin:8px 0 0;font-size:14.5px}
 .sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}.sf label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}.sf input,.sf select{font:inherit;font-size:14px;color:var(--fg);background:#0e1424;border:1px solid var(--line);border-radius:8px;padding:7px 8px}.sf button{font:inherit;font-size:14px;background:var(--accent);color:#1b1404;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:500}.pc p.big{font-size:18px;margin:2px 0 8px}.pc p{margin:6px 0;line-height:1.5}.pc .muted{font-size:12.5px;color:var(--muted)}.err{color:var(--minus);font-size:13px}.syn li.good::marker{color:var(--plus)}.syn li.bad::marker{color:var(--minus)}.syn li.mid::marker{color:var(--accent)}.syn .o{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:4px}.syn li{margin:5px 0}
 </style></head><body>
-<style>.tabs{display:flex;gap:4px;max-width:1240px;margin:0 auto 14px;padding:4px;border-radius:10px;background:rgba(127,127,140,.14);width:fit-content;font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}.tabs a{padding:7px 14px;border-radius:7px;font-size:14px;font-weight:500;color:inherit;opacity:.7;text-decoration:none}.tabs a:hover{opacity:1}.tabs a[aria-current]{opacity:1;background:rgba(127,127,140,.28)}</style><nav class="tabs"><a href="index.html">Мой путь</a><a href="globe.html">Глобус</a><a href="profile.html" aria-current="page">Профиль</a></nav>
+<link rel="stylesheet" href="atria.css">
+<style>
+.wrap{max-width:1040px!important}
+header{margin-bottom:22px!important;align-items:flex-end!important}
+header h1{font-size:clamp(28px,3.6vw,40px)!important}
+.ptabs{display:none!important}
+.pics{gap:18px!important}
+.pics.one{grid-template-columns:minmax(0,520px)!important}
+.pic{border-radius:22px!important;padding:14px!important}
+.pic a{background:var(--a-in)!important;border-radius:14px!important}
+.pic figcaption{color:var(--a-mut)!important}
+.panel{border-radius:22px!important;padding:12px 28px 24px!important}
+.sec{border-bottom-color:var(--a-line)!important}
+h3{font-weight:800!important;font-size:19px!important}
+.note{border-left-color:var(--a-acc)!important;color:var(--a-mut)!important}
+.arc,.rank li,.pc{background:var(--a-in)!important;box-shadow:none!important;border-radius:16px!important}
+.arc .num{background:var(--a-acc)!important;color:#fff!important;font-weight:800}
+th{font-family:var(--body)!important;font-weight:700!important}
+th,td{border-bottom-color:var(--a-line)!important}
+.sf input,.sf select{background:var(--a-in)!important;border-color:var(--a-line)!important;color:var(--a-ink)!important;border-radius:10px!important}
+.sf button{color:#fff!important;font-weight:700!important}
+.syn .o{border-color:var(--a-line)!important}
+.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.ov a{display:flex;flex-direction:column;gap:6px;background:var(--a-card);border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--a-ink);box-shadow:0 8px 24px rgba(59,46,122,.06);transition:transform .15s}
+.ov a:hover{transform:translateY(-2px)}
+.ov a b{font-size:17px;font-weight:800}
+.ov a span{font-size:13.5px;color:var(--a-mut);line-height:1.5}
+.ov a i{font-style:normal;font-size:13px;font-weight:700;color:var(--a-acc);margin-top:4px}
+.ov-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--a-mut);margin:26px 0 10px}
+</style>
+<aside class="side" id="side"></aside>
 <div class="wrap">
-<header><h1 id="ttl">Профиль</h1><div class="birth" id="birth"></div></header>
+<header><div><p class="eyebrow" id="eb">Профиль</p><h1 id="ttl">Профиль</h1></div><div class="birth" id="birth"></div></header>
 <div class="pics">
-<figure class="pic"><a id="ma" target="_blank" rel="noopener"><img id="mi" alt="Матрица судьбы"></a><figcaption>Матрица судьбы · нажми, чтобы открыть крупно</figcaption></figure>
-<figure class="pic"><a id="na" target="_blank" rel="noopener"><img id="ni" alt="Натальная карта"></a><figcaption>Натальная карта · нажми, чтобы открыть крупно</figcaption></figure>
+<figure class="pic" id="fm"><a id="ma" target="_blank" rel="noopener"><img id="mi" alt="Матрица судьбы"></a><figcaption>Матрица судьбы · нажми, чтобы открыть крупно</figcaption></figure>
+<figure class="pic" id="fn"><a id="na" target="_blank" rel="noopener"><img id="ni" alt="Натальная карта"></a><figcaption>Натальная карта · нажми, чтобы открыть крупно</figcaption></figure>
 </div>
 <div class="ptabs" role="tablist" id="tabs"></div>
+<div id="ov" hidden></div>
 <div id="panels"><p class="note">Загружаю…</p></div>
 </div>
 
@@ -247,17 +278,35 @@ function synInit(d){
 <script>
 const slug=(new URLSearchParams(location.search).get('p')||'anastasia').replace(/[^a-z0-9_-]/gi,'');
 fetch('profile/'+slug+'.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
-  document.getElementById('ttl').textContent='Профиль · '+d.name; document.title='Профиль · '+d.name;
+  
   document.getElementById('birth').textContent='рождение '+d.birth;
   for(const [a,i,src] of [['ma','mi',d.matrix_img],['na','ni',d.natal_img]]){document.getElementById(a).href=src;document.getElementById(i).src=src;}
   const T=document.getElementById('tabs'),Pn=document.getElementById('panels');
   T.innerHTML=d.tabs.map(([k,n],i)=>`<button type="button" role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${i==0}">${n}</button>`).join('');
   Pn.innerHTML=d.tabs.map(([k,n,h],i)=>`<div class="panel" role="tabpanel" id="p-${k}" aria-labelledby="t-${k}"${i?' hidden':''}>${h}</div>`).join('');
   const tabs=[...T.querySelectorAll('[role=tab]')];
-  const show=(k,push)=>{tabs.forEach(t=>{const on=t.id==='t-'+k;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});if(push)history.replaceState(null,'',location.search+'#'+k);};
-  tabs.forEach(t=>t.onclick=()=>show(t.id.slice(2),true));
-  const h=location.hash.slice(1); if(h&&document.getElementById('t-'+h)) show(h,false);
+  const NAMES=Object.fromEntries(d.tabs.map(([k,n])=>[k,n]));
+  const ov=document.getElementById('ov'), pics=document.querySelector('.pics');
+  const heads=h=>{const t=document.createElement('div');t.innerHTML=h;return [...t.querySelectorAll('h3')].map(x=>x.textContent.replace(/^\d+\.\s*/,'')).slice(0,5).join(' · ');};
+  const ORDER=['compat','matrix','natal','work','partner','place','vedic'];
+  ov.innerHTML='<p class="ov-h">Разборы</p><div class="ov">'+ORDER.filter(k=>NAMES[k]).map(k=>{const h=d.tabs.find(t=>t[0]===k)[2];const s=k==='compat'?'Сравнить свою карту с картой другого человека':heads(h);return `<a href="#${k}"><b>${NAMES[k]}</b><span>${s}</span><i>Открыть →</i></a>`;}).join('')+'</div>';
+  const show=(k)=>{
+    const on=k&&NAMES[k]?k:'';
+    tabs.forEach(t=>{const sel=t.id==='t-'+on;t.setAttribute('aria-selected',sel);document.getElementById(t.getAttribute('aria-controls')).hidden=!sel;});
+    ov.hidden=!!on;
+    document.getElementById('fm').hidden=!(!on||on==='matrix');
+    document.getElementById('fn').hidden=!(!on||on==='natal');
+    pics.hidden=!!on&&on!=='matrix'&&on!=='natal';
+    pics.classList.toggle('one',!!on);
+    document.getElementById('eb').textContent=on?(on==='compat'?'Синастрия':'Разбор'):d.name;
+    document.getElementById('ttl').textContent=on?NAMES[on]:'Профиль';
+    document.title=(on?NAMES[on]:'Профиль')+' · Atria';
+  };
+  tabs.forEach(t=>t.onclick=()=>{location.hash=t.id.slice(2);});
+  show(location.hash.slice(1));
+  addEventListener('hashchange',()=>{show(location.hash.slice(1));window.scrollTo(0,0);});
   synInit(d);
 }).catch(()=>{document.getElementById('panels').innerHTML='<p class="note">Профиль не найден.</p>';});
 </script>
+<script src="atria.js"></script>
 </body></html>
