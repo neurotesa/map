@@ -175,6 +175,20 @@ header .sub,.wrap>.note{color:#86868B!important}
 .card,.yblock .card{border-radius:14px!important}
 .chart{border-radius:16px!important}
 .card .v[style*="--chg"]{color:#C69200!important}
+
+/* вкладки как у бумажных папок */
+html,body{background:#E8E8ED!important}
+.side{position:relative!important;top:auto;max-width:1180px;margin:0 auto;box-sizing:border-box;align-items:flex-end!important;padding:20px 48px 0!important;background:transparent!important;backdrop-filter:none!important;gap:32px!important}
+.side .brand{align-self:center;margin-bottom:10px}
+.side nav{align-items:flex-end;gap:2px!important;overflow:visible!important;flex-wrap:nowrap;padding-left:6px}
+.side nav a{position:relative;background:#DCDCE1!important;color:#6E6E73!important;border-radius:12px 12px 0 0!important;padding:10px 18px 11px!important;font-size:14px!important;margin-bottom:0}
+.side nav a:hover{background:#D2D2D7!important;color:#1D1D1F!important}
+.side nav a[aria-current="page"]{background:#F5F5F7!important;color:#1D1D1F!important;font-weight:600!important;padding-top:13px!important;z-index:2}
+.side nav a[aria-current="page"]::before,.side nav a[aria-current="page"]::after{content:""!important;display:block!important;position:absolute;bottom:0;width:12px;height:12px;opacity:1!important;border-radius:0!important}
+.side nav a[aria-current="page"]::before{left:-12px;background:radial-gradient(circle at 0 0,transparent 11.5px,#F5F5F7 12px)!important}
+.side nav a[aria-current="page"]::after{right:-12px;background:radial-gradient(circle at 100% 0,transparent 11.5px,#F5F5F7 12px)!important}
+body>.wrap{background:#F5F5F7;border-radius:16px;padding:36px 48px 64px!important;margin-bottom:40px!important;box-sizing:border-box;max-width:1180px!important}
+.side nav{max-width:calc(100vw - 260px);overflow-x:auto!important;scrollbar-width:none}
 </style>
 <aside class="side" id="side"></aside>
 <div class="wrap">
