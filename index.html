@@ -215,6 +215,21 @@ header .eyebrow,header .sub,.wrap>.note,#legend+.legend,#legend+.legend span{col
 .chart,.yblock .card,.yblock .month{box-shadow:0 1px 2px rgba(27,36,64,.04),0 12px 32px -14px rgba(27,36,64,.12)!important}
 .side{background:#FFFFFF!important}
 @media (min-width:901px){body{background:linear-gradient(to right,#FFFFFF 251px,#E4E5E9 251px,#E4E5E9 252px,transparent 252px),linear-gradient(180deg,#D9DBE0 0,#ECEDF0 900px,#F7F7F9 100%)!important}}
+
+/* тёмная боковая панель, светлая страница */
+.side{background:#0E0F12!important;border-color:#0E0F12!important}
+@media (min-width:901px){body{background:linear-gradient(to right,#0E0F12 252px,transparent 252px),linear-gradient(180deg,#D9DBE0 0,#ECEDF0 900px,#F7F7F9 100%)!important}}
+.side .brand{color:#F2F2F4!important}
+.side .brand i{background:#F2F2F4!important;color:#0E0F12!important}
+.side .me{background:#1A1B20!important}.side .me b{color:#F2F2F4!important}.side .me span{color:#8D9099!important}
+.side .me .av{background:#2A2B31!important;color:#F2F2F4!important}
+.side .grp{color:#6B6E78!important}.side .foot{color:#4A4D56!important}
+.side nav a{color:#A3A6AF!important}
+.side nav a::before{background:#4A4D56!important}
+.side nav a:hover{background:#1A1B20!important;color:#F2F2F4!important}
+.side nav a[aria-current="page"]{background:#24252B!important;color:#F2F2F4!important}
+.side nav a[aria-current="page"]::before{background:#F2F2F4!important}
+@media (max-width:900px){.side nav a{background:#1A1B20!important}.side nav a[aria-current="page"]{background:#F2F2F4!important;color:#0E0F12!important}}
 </style>
 <aside class="side" id="side"></aside>
 <div class="wrap">
