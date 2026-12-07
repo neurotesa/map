@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Добро пожаловать · Atria</title>
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap">
+<style>
+:root{--ink:#1E2E4C;--mut:#6A7B98;--line:#D8E0EC;--in:#F3F6FB;--acc:#2F8FE8;--acc2:#5BAEF5;--err:#E5484D;--warn:#B7791F;--warn-bg:#FFF7E6;--ok:#1E9E56;
+  --sh:0 1px 2px rgba(20,35,70,.10),0 3px 10px rgba(20,35,70,.10)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:linear-gradient(180deg,#EEF2F8 0,#FFFFFF 720px) #fff no-repeat;color:var(--ink);font-family:"Onest",system-ui,sans-serif;font-weight:400;letter-spacing:.012em;-webkit-font-smoothing:antialiased}
+.page{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 20px 56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin-bottom:28px}
+.brand i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
+.brand b{font-weight:500;font-size:21px;letter-spacing:-.02em}
+.card{width:100%;max-width:480px;background:#fff;border:1px solid rgba(0,0,0,.04);border-radius:16px;box-shadow:var(--sh);padding:28px 28px 26px}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps span{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps span.on{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.eyebrow{font-size:13px;color:var(--mut);margin:0 0 6px}
+h1{font-weight:500;font-size:26px;letter-spacing:-.01em;margin:0 0 8px;line-height:1.2}
+.lead{font-size:14.5px;color:var(--mut);line-height:1.5;margin:0 0 22px}
+form{display:flex;flex-direction:column;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.lbl{font-size:13px;color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=time],select{
+  width:100%;height:46px;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 14px;outline:none;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#A3AEC2}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(47,143,232,.15)}
+input:disabled{background:var(--in);color:#A3AEC2;cursor:not-allowed}
+.field.err input{border-color:var(--err)}
+.field .msg{font-size:12.5px;color:var(--err);display:none}
+.field.err .msg{display:block}
+.hint{font-size:12.5px;color:var(--mut);line-height:1.45}
+.toggle{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;user-select:none;width:max-content}
+.toggle input{position:absolute;opacity:0;pointer-events:none}
+.toggle .sw{width:38px;height:22px;border-radius:22px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(20,35,70,.25);transition:transform .2s}
+.toggle input:checked+.sw{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.toggle input:checked+.sw::after{transform:translateX(16px)}
+.toggle input:focus-visible+.sw{outline:2px solid var(--acc);outline-offset:2px}
+.approx{display:none;flex-direction:column;gap:8px}
+.approx.on{display:flex}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:flex;align-items:center;justify-content:center;height:40px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;color:var(--ink);cursor:pointer;background:#fff}
+.seg input:checked+span{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.note{display:none;gap:12px;background:var(--warn-bg);border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.5}
+.note.on{display:flex}
+.note .ic{flex:none;width:22px;height:22px;border-radius:50%;background:#F5C36B;color:#fff;display:grid;place-items:center;font-size:13px}
+.note b{font-weight:500;display:block;margin-bottom:4px;color:#7A4E0B}
+.note ul{margin:4px 0 0;padding-left:16px;color:#7A5A22}
+.note li{margin:2px 0}
+.btn{height:48px;border:0;border-radius:10px;font:inherit;font-size:15px;cursor:pointer;width:100%}
+.btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 2px 8px rgba(47,143,232,.3)}
+.btn.primary:hover{filter:brightness(1.04)}
+.btn.primary:disabled{background:var(--line);color:#A3AEC2;box-shadow:none;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--in)}
+.actions{display:flex;gap:10px;margin-top:6px}
+.actions .btn.ghost{flex:0 0 120px}
+.or{display:flex;align-items:center;gap:12px;color:#A3AEC2;font-size:12.5px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.foot{font-size:13px;color:var(--mut);text-align:center;margin-top:18px}
+.foot a{color:var(--acc);text-decoration:none}
+.list{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:2px}
+.list li{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid #EDF1F7;font-size:14.5px}
+.list li:first-child{border-top:0}
+.list .m{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-top:1px}
+.list li.yes .m{background:#E3F5EA;color:var(--ok)}
+.list li.no .m{background:#F3F6FB;color:#A3AEC2}
+.list li.no{color:#A3AEC2}
+.list li span small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.list li.no small{color:#B6BFCE}
+.sum{display:flex;flex-wrap:wrap;gap:6px;margin:-8px 0 18px}
+.sum span{background:var(--in);border-radius:8px;padding:6px 10px;font-size:13px}
+.step{display:none}.step.on{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:520px){.page{padding:24px 14px 40px}.card{padding:22px 18px}.row{grid-template-columns:1fr}.seg{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="brand" href="profile.html"><i>A</i><b>Atria</b></a>
+
+  <!-- шаг 1: аккаунт -->
+  <section class="card step" id="s1" aria-labelledby="h1">
+    <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+    <p class="eyebrow">Шаг 1 из 3</p>
+    <h1 id="h1">Создайте аккаунт</h1>
+    <p class="lead">Atria построит вашу натальную карту, матрицу судьбы и прогноз на каждый год.</p>
+    <form id="f1" novalidate>
+      <div class="field"><label for="name">Как вас зовут</label><input type="text" id="name" autocomplete="given-name" placeholder="Имя"><span class="msg">Введите имя</span></div>
+      <div class="field"><label for="email">Почта</label><input type="email" id="email" autocomplete="email" placeholder="you@example.com"><span class="msg">Проверьте адрес почты</span></div>
+      <div class="field"><label for="pw">Пароль</label><input type="password" id="pw" autocomplete="new-password" placeholder="Минимум 8 символов"><span class="msg">Пароль должен быть не короче 8 символов</span></div>
+      <button class="btn primary" type="submit">Продолжить</button>
+    </form>
+    <p class="foot">Уже есть аккаунт? <a href="profile.html">Войти</a></p>
+  </section>
+
+  <!-- шаг 2: данные рождения -->
+  <section class="card step" id="s2" aria-labelledby="h2">
+    <div class="steps" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span></div>
+    <p class="eyebrow">Шаг 2 из 3</p>
+    <h1 id="h2">Когда и где вы родились</h1>
+    <p class="lead">Чем точнее данные, тем точнее карта. Время рождения обычно есть в свидетельстве о рождении.</p>
+    <form id="f2" novalidate>
+      <div class="field"><label for="bd">Дата рождения</label><input type="date" id="bd" min="1900-01-01"><span class="msg">Укажите дату рождения</span></div>
+      <div class="field" id="ftime">
+        <label for="bt">Время рождения</label>
+        <input type="time" id="bt">
+        <span class="msg">Укажите время или отметьте, что оно неизвестно</span>
+      </div>
+      <label class="toggle"><input type="checkbox" id="unk"><span class="sw"></span>Не знаю точное время</label>
+      <div class="approx" id="approx" role="group" aria-labelledby="apl">
+        <span class="lbl" id="apl">Примерно когда? Это необязательно</span>
+        <div class="seg">
+          <label><input type="radio" name="ap" value="night"><span>Ночью</span></label>
+          <label><input type="radio" name="ap" value="morning"><span>Утром</span></label>
+          <label><input type="radio" name="ap" value="day"><span>Днём</span></label>
+          <label><input type="radio" name="ap" value="evening"><span>Вечером</span></label>
+        </div>
+      </div>
+      <div class="note" id="warn" role="status">
+        <span class="ic" aria-hidden="true">!</span>
+        <div><b>Без точного времени часть разборов будет недоступна</b>
+          Посчитаем карту на полдень. Недоступны:
+          <ul>
+            <li>Асцендент и дома гороскопа</li>
+            <li>Точка партнёра и точка карьеры (MC)</li>
+            <li>Линии Асц, MC, Дсц и IC на глобусе</li>
+          </ul>
+          Луна может отличаться на несколько градусов. Время можно добавить позже в профиле.
+        </div>
+      </div>
+      <div class="field"><label for="city">Город рождения</label><input type="text" id="city" list="cities" autocomplete="off" placeholder="Начните вводить город"><datalist id="cities"><option>Алматы, Казахстан</option><option>Астана, Казахстан</option><option>Тараз, Казахстан</option><option>Шымкент, Казахстан</option><option>Москва, Россия</option><option>Санкт-Петербург, Россия</option><option>Новосибирск, Россия</option><option>Томск, Россия</option><option>Ташкент, Узбекистан</option><option>Бишкек, Кыргызстан</option></datalist>
+        <span class="hint">По городу определим часовой пояс и координаты</span><span class="msg">Выберите город из списка</span></div>
+      <div class="actions"><button class="btn ghost" type="button" data-go="s1">Назад</button><button class="btn primary" type="submit">Построить карту</button></div>
+    </form>
+  </section>
+
+  <!-- шаг 3: что доступно -->
+  <section class="card step" id="s3" aria-labelledby="h3">
+    <div class="steps" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+    <p class="eyebrow">Шаг 3 из 3</p>
+    <h1 id="h3">Карта готова</h1>
+    <p class="lead" id="s3lead">Вот что мы посчитали по вашим данным.</p>
+    <div class="sum" id="sum"></div>
+    <ul class="list" id="avail"></ul>
+    <div class="actions"><button class="btn ghost" type="button" data-go="s2">Изменить</button><a class="btn primary" href="index.html#year" style="display:grid;place-items:center;text-decoration:none">Открыть мой год</a></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",s.id===id));history.replaceState(null,"","#"+id);const f=$(id).querySelector("input");if(f&&matchMedia("(min-width:521px)").matches)f.focus({preventScroll:true});};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+const bad=(el,on)=>{el.closest(".field").classList.toggle("err",on);el.setAttribute("aria-invalid",on);};
+$("f1").onsubmit=e=>{e.preventDefault();
+  const n=$("name"),m=$("email"),p=$("pw");
+  const okN=n.value.trim().length>0, okM=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value), okP=p.value.length>=8;
+  bad(n,!okN);bad(m,!okM);bad(p,!okP);
+  if(okN&&okM&&okP) show("s2"); else document.querySelector("#f1 .err input").focus();
+};
+const setUnknown=u=>{$("unk").checked=u;$("bt").disabled=u;if(u){$("bt").value="";bad($("bt"),false);}$("approx").classList.toggle("on",u);$("warn").classList.toggle("on",u);};
+$("unk").onchange=e=>setUnknown(e.target.checked);
+$("f2").onsubmit=e=>{e.preventDefault();
+  const d=$("bd"),t=$("bt"),c=$("city"),u=$("unk").checked;
+  const okD=!!d.value, okT=u||!!t.value, okC=c.value.trim().length>1;
+  bad(d,!okD);bad(t,!okT);bad(c,!okC);
+  if(!(okD&&okT&&okC)){document.querySelector("#f2 .err input").focus();return;}
+  fillSummary(); show("s3");
+};
+const ITEMS=[
+  ["Матрица судьбы","по дате рождения",0],
+  ["Мой год и прогноз по годам","транзиты планет к вашей карте",0],
+  ["Положения планет в знаках","Луна — с точностью до нескольких градусов",0],
+  ["Асцендент и дома","нужно точное время",1],
+  ["Работа, партнёр, город и страна","разборы через дома и углы карты",1],
+  ["Глобус: линии Асц, MC, Дсц, IC","линии планет по времени рождения",1]];
+function fillSummary(){
+  const u=$("unk").checked, d=$("bd").value;
+  const dt=d?new Date(d+"T00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}):"";
+  const ap={night:"ночью",morning:"утром",day:"днём",evening:"вечером"}[(document.querySelector("[name=ap]:checked")||{}).value];
+  $("sum").innerHTML=[dt,u?("время неизвестно"+(ap?", "+ap:"")):$("bt").value,$("city").value].filter(Boolean).map(x=>`<span>${x.replace(/[<>&]/g,"")}</span>`).join("");
+  $("s3lead").textContent=u?"Время рождения неизвестно, поэтому часть разборов пока закрыта. Добавьте время в профиле, и они откроются.":"Все разборы доступны.";
+  $("avail").innerHTML=ITEMS.map(([t,s,needT])=>{const ok=!needT||!u;return `<li class="${ok?"yes":"no"}"><span class="m" aria-hidden="true">${ok?"✓":"—"}</span><span>${t}<small>${ok?s:"Недоступно без точного времени"}</small></span><span class="sr">${ok?"доступно":"недоступно"}</span></li>`;}).join("");
+}
+// демо-состояния для макетов: #s2-unknown, #s3, #s3-unknown, #s1-error
+(function(){const h=location.hash.slice(1);
+  if(h==="s1-error"){show("s1");$("email").value="anastasia@";$("pw").value="1234";$("f1").requestSubmit();return;}
+  if(h.startsWith("s2")||h.startsWith("s3")){$("bd").value="1992-04-06";$("city").value="Тараз, Казахстан";
+    if(h.endsWith("unknown")){setUnknown(true);document.querySelector("[name=ap][value=night]").checked=true;}else $("bt").value="00:28";
+    if(h.startsWith("s3")){fillSummary();show("s3");}else show("s2");return;}
+  show("s1");})();
+</script>
+</body>
+</html>
