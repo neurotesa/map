@@ -185,6 +185,15 @@ body,.side,button,select,.tip{font-family:"Onest",system-ui,sans-serif!important
 h1,h2,.ysec{letter-spacing:-.005em!important}
 .side nav a,.side nav a[aria-current="page"]{font-weight:400!important}
 .side .brand b,.side .me b{font-weight:500!important}
+
+/* масштаб: один блок с разделителями; скругления как у списка */
+.zoom{align-items:center}
+.zoom button{border-radius:10px!important;height:38px;padding:0 14px!important}
+.seg{display:inline-flex;align-items:stretch;height:38px;background:#fff;border:1px solid #E5E5EA;border-radius:10px;overflow:hidden}
+.seg button{border:0!important;border-radius:0!important;height:auto!important;width:40px;padding:0!important;background:#fff!important;font-size:17px!important}
+.seg button:hover{background:#F5F5F7!important}
+.seg output{display:flex;align-items:center;justify-content:center;min-width:72px;padding:0 12px;border-left:1px solid #E5E5EA;border-right:1px solid #E5E5EA;font-weight:500!important;font-size:14px}
+.ysel select{height:38px;padding-top:0!important;padding-bottom:0!important}
 </style>
 <aside class="side" id="side"></aside>
 <div class="wrap">
@@ -199,7 +208,7 @@ h1,h2,.ysec{letter-spacing:-.005em!important}
 
   <div class="zoom">
     <label class="ysel"><span class="sr">Год</span><select id="ysel" aria-label="Выбрать год"><option value="">Выбрать год</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option><option value="2036">2036</option><option value="2037">2037</option></select></label>
-    <button type="button" id="zout" aria-label="Уменьшить">−</button><output id="zval">весь период</output><button type="button" id="zin" aria-label="Увеличить">+</button>
+    <span class="seg" role="group" aria-label="Масштаб"><button type="button" id="zout" aria-label="Уменьшить">−</button><output id="zval">весь период</output><button type="button" id="zin" aria-label="Увеличить">+</button></span>
     <button type="button" id="zyear">Год</button><button type="button" id="zall">Весь период</button>
     <button type="button" id="pl" aria-label="Назад по времени">←</button><button type="button" id="pr" aria-label="Вперёд по времени">→</button>
   </div>
