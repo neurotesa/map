@@ -2,8 +2,7 @@
 (function(){
   const NAV=[
     [null,[["profile.html","Профиль"],["index.html#year","Мой год"],["globe.html","Глобус"],["profile.html#compat","Совместимость"]]],
-    ["Разборы",[["profile.html#matrix","Матрица судьбы"],["profile.html#natal","Натальная карта"],["profile.html#work","Работа"],["profile.html#partner","Партнёр"],["profile.html#place","Город и страна"],["profile.html#vedic","Атмакарака"]]],
-    ["Прогноз",[["index.html#10","10 лет"]]]
+    ["Разборы",[["profile.html#matrix","Матрица судьбы"],["profile.html#natal","Натальная карта"],["profile.html#work","Работа"],["profile.html#partner","Партнёр"],["profile.html#place","Город и страна"],["profile.html#vedic","Атмакарака"]]]
   ];
   const side=document.getElementById("side"); if(!side) return;
   side.innerHTML=`<a class="brand" href="profile.html"><i>A</i><b>Atria</b></a>

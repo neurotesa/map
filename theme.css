@@ -142,9 +142,9 @@ header h1,.ysec,.wrap h2{color:#1E2E4C!important}
 .ov a i{color:#2F8FE8!important}
 .sf button{background:#2F8FE8!important;color:#fff!important}
 .sf input,.sf select{background:#F3F6FB!important;border-color:#D8E0EC!important}
-.globe-box{background:radial-gradient(circle at 50% 45%,#2A3F66 0%,#16233D 72%)!important;box-shadow:0 1px 2px rgba(20,35,70,.10),0 3px 10px rgba(20,35,70,.10)!important}
-.globe-box button{background:rgba(22,35,61,.85)!important}
-.pop{background:rgba(22,35,61,.96)!important}
+.globe-box{background:radial-gradient(circle at 50% 45%,#FFFFFF 0%,#EEF3F9 72%)!important;box-shadow:0 1px 2px rgba(20,35,70,.10),0 3px 10px rgba(20,35,70,.10)!important}
+.globe-box button{background:#fff!important}
+.pop{background:#fff!important}
 .panel button{background:#fff;border-color:#D8E0EC}
 .panel button:hover{background:#F3F6FB}
 .cities button{background:#F3F6FB!important;border-color:transparent!important}
