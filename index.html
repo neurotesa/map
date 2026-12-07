@@ -132,19 +132,6 @@ header .eyebrow{opacity:.85}
 /* Мой год: нейтральный стиль, цвета Apple */
 :root{--a-ink:#1D1D1F;--a-mut:#86868B;--a-bg:#F5F5F7;--a-in:#F2F2F4;--a-line:#E5E5EA;--a-card:#FFFFFF;--a-acc:#1D1D1F;--fg:#1D1D1F;--muted:#86868B;--line:#E5E5EA;--surface:#fff}
 html{background:#F5F5F7!important}
-body{display:block!important;background:#F5F5F7!important}
-/* верхнее меню как в референсе */
-.side{position:sticky!important;top:0;z-index:20;height:auto!important;flex-direction:row!important;align-items:center;gap:28px!important;padding:18px 48px!important;background:rgba(245,245,247,.85)!important;backdrop-filter:blur(16px);border:0!important;overflow:visible!important}
-.side .brand{padding:0!important;color:#1D1D1F!important}
-.side .brand i{background:#1D1D1F!important;color:#fff!important;border-radius:10px!important}
-.side .brand b{font-weight:600!important;font-size:22px!important;letter-spacing:-.03em}
-.side .me,.side .grp,.side .foot{display:none!important}
-.side nav{flex-direction:row!important;gap:8px!important;overflow-x:auto;scrollbar-width:none}
-.side nav a{background:#fff!important;color:#1D1D1F!important;font-weight:500!important;font-size:14.5px!important;padding:11px 20px!important;border-radius:10px!important;white-space:nowrap;box-shadow:none!important}
-.side nav a::before{display:none!important}
-.side nav a:hover{background:#EDEDF0!important}
-.side nav a[aria-current="page"]{background:#1D1D1F!important;color:#fff!important}
-body>.wrap{max-width:1180px!important;margin:0 auto!important;padding:8px 48px 64px!important}
 /* шапка */
 header .eyebrow{color:#86868B!important;opacity:1!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
 header h1{font-weight:500!important;letter-spacing:-.03em!important;color:#1D1D1F!important;font-size:40px!important}
@@ -167,7 +154,6 @@ header .sub,.wrap>.note{color:#86868B!important}
 .tip{color:#1D1D1F!important;box-shadow:0 18px 40px rgba(0,0,0,.12)!important;border:1px solid #E5E5EA!important}
 .tip b{color:#86868B!important}
 :root{--heavy:#FF3B30;--plu:#AF2C2C;--nep:#32ADE6;--luck:#34C759;--chg:#FFCC00;--now:#007AFF;--home:#30B0C7;--love:#FF2D55;--matrix:#A2845E}
-.side .brand i{border-radius:8px!important}
 .ysel select{border-radius:10px!important}
 .ytabs{border-radius:12px!important;padding:3px!important}
 .ytabs button{border-radius:9px!important}
@@ -176,19 +162,22 @@ header .sub,.wrap>.note{color:#86868B!important}
 .chart{border-radius:16px!important}
 .card .v[style*="--chg"]{color:#C69200!important}
 
-/* вкладки как у бумажных папок */
-html,body{background:#E8E8ED!important}
-.side{position:relative!important;top:auto;max-width:1180px;margin:0 auto;box-sizing:border-box;align-items:flex-end!important;padding:20px 48px 0!important;background:transparent!important;backdrop-filter:none!important;gap:32px!important}
-.side .brand{align-self:center;margin-bottom:10px}
-.side nav{align-items:flex-end;gap:2px!important;overflow:visible!important;flex-wrap:nowrap;padding-left:6px}
-.side nav a{position:relative;background:#DCDCE1!important;color:#6E6E73!important;border-radius:12px 12px 0 0!important;padding:10px 18px 11px!important;font-size:14px!important;margin-bottom:0}
-.side nav a:hover{background:#D2D2D7!important;color:#1D1D1F!important}
-.side nav a[aria-current="page"]{background:#F5F5F7!important;color:#1D1D1F!important;font-weight:600!important;padding-top:13px!important;z-index:2}
-.side nav a[aria-current="page"]::before,.side nav a[aria-current="page"]::after{content:""!important;display:block!important;position:absolute;bottom:0;width:12px;height:12px;opacity:1!important;border-radius:0!important}
-.side nav a[aria-current="page"]::before{left:-12px;background:radial-gradient(circle at 0 0,transparent 11.5px,#F5F5F7 12px)!important}
-.side nav a[aria-current="page"]::after{right:-12px;background:radial-gradient(circle at 100% 0,transparent 11.5px,#F5F5F7 12px)!important}
-body>.wrap{background:#F5F5F7;border-radius:16px;padding:36px 48px 64px!important;margin-bottom:40px!important;box-sizing:border-box;max-width:1180px!important}
-.side nav{max-width:calc(100vw - 260px);overflow-x:auto!important;scrollbar-width:none}
+
+/* боковое меню в нейтральном стиле */
+@media (min-width:901px){body{background:linear-gradient(to right,#fff 251px,#E5E5EA 251px,#E5E5EA 252px,#F5F5F7 252px)!important}}
+.side{background:#fff!important;border-right:1px solid #E5E5EA!important;backdrop-filter:none!important}
+.side .brand{color:#1D1D1F!important}
+.side .brand i{background:#1D1D1F!important;color:#fff!important;border-radius:8px!important}
+.side .brand b{font-weight:600!important;letter-spacing:-.03em}
+.side .me{background:#F5F5F7!important;border-radius:12px!important}.side .me b{color:#1D1D1F}.side .me span{color:#86868B!important}
+.side .me .av{background:#E5E5EA!important;color:#1D1D1F!important}
+.side .grp{color:#86868B!important}.side .foot{color:#AEAEB2!important}
+.side nav a{color:#1D1D1F!important;font-weight:500!important;border-radius:10px!important}
+.side nav a::before{background:#C7C7CC!important;opacity:1!important}
+.side nav a:hover{background:#F5F5F7!important}
+.side nav a[aria-current="page"]{background:#F0F0F2!important;color:#1D1D1F!important;font-weight:600!important;box-shadow:none!important}
+.side nav a[aria-current="page"]::before{background:#1D1D1F!important}
+@media (max-width:900px){.side nav a{background:#F5F5F7!important}.side nav a[aria-current="page"]{background:#1D1D1F!important;color:#fff!important}}
 </style>
 <aside class="side" id="side"></aside>
 <div class="wrap">
