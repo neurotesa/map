@@ -8,7 +8,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: night-sky stage — globe as the hero on the left, a quiet instrument panel on the right; stacks on phones. Deliberately single dark look (it is a sky). */
 :root{
@@ -85,6 +85,7 @@ button:hover{border-color:#CFC6F2;background:var(--a-in)}
 .rows .k{font-family:var(--body)!important;font-weight:600}
 .cities button{background:var(--a-in);border-color:transparent}
 </style>
+<link rel="stylesheet" href="theme.css">
 <aside class="side" id="side"></aside>
 <div class="wrap">
   <header>
@@ -195,10 +196,10 @@ function resize(){
 
 function draw(){
   ctx.clearRect(0,0,W,W);
-  ctx.beginPath(); path({type:"Sphere"}); ctx.fillStyle="#2A1F5C"; ctx.fill();
-  ctx.beginPath(); path(graticule); ctx.strokeStyle="rgba(190,170,255,.12)"; ctx.lineWidth=0.7; ctx.stroke();
-  ctx.beginPath(); path(land); ctx.fillStyle="#4A3D8F"; ctx.fill();
-  ctx.beginPath(); path(borders); ctx.strokeStyle="rgba(190,170,255,.3)"; ctx.lineWidth=0.6; ctx.stroke();
+  ctx.beginPath(); path({type:"Sphere"}); ctx.fillStyle="#20304F"; ctx.fill();
+  ctx.beginPath(); path(graticule); ctx.strokeStyle="rgba(170,195,240,.12)"; ctx.lineWidth=0.7; ctx.stroke();
+  ctx.beginPath(); path(land); ctx.fillStyle="#3A4F74"; ctx.fill();
+  ctx.beginPath(); path(borders); ctx.strokeStyle="rgba(170,195,240,.3)"; ctx.lineWidth=0.6; ctx.stroke();
 
   for(const f of features){
     if(!vis(f)) continue;
@@ -222,10 +223,10 @@ function draw(){
     if(d3.geoDistance([lon,lat],c) > Math.PI/2 - 0.05) continue;
     const [x,y] = proj([lon,lat]);
     ctx.beginPath(); ctx.arc(x,y,2.6,0,2*Math.PI); ctx.fillStyle="#e8ebf4"; ctx.fill();
-    ctx.lineWidth=1.2; ctx.strokeStyle="#1E1640"; ctx.stroke();
+    ctx.lineWidth=1.2; ctx.strokeStyle="#16233D"; ctx.stroke();
     const t=name, tw=ctx.measureText(t).width, bx=[x+4,y-7,x+tw+10,y+6];
     if(hit(bx)) continue; boxes.push(bx);
-    ctx.fillStyle="rgba(30,22,64,.6)"; ctx.fillRect(x+4,y-7,tw+6,13);
+    ctx.fillStyle="rgba(22,35,61,.6)"; ctx.fillRect(x+4,y-7,tw+6,13);
     ctx.fillStyle="#b9c2dc"; ctx.fillText(t,x+7,y+3);
   }
   ctx.font = "500 10.5px 'IBM Plex Sans', system-ui, sans-serif";
@@ -233,13 +234,13 @@ function draw(){
     if(d3.geoDistance([lon,lat],c) > Math.PI/2 - 0.05) continue;
     const [x,y] = proj([lon,lat]);
     ctx.beginPath(); ctx.arc(x,y,3.4,0,2*Math.PI); ctx.fillStyle="#f5c35b"; ctx.fill();
-    ctx.lineWidth=1.5; ctx.strokeStyle="#1E1640"; ctx.stroke();
-    if(name==="Тараз"){ctx.fillStyle="rgba(30,22,64,.72)";const tw0=ctx.measureText(name).width;ctx.fillRect(x+6,y+5,tw0+8,17);ctx.fillStyle="#e8ebf4";ctx.fillText(name,x+10,y+18);continue;}
+    ctx.lineWidth=1.5; ctx.strokeStyle="#16233D"; ctx.stroke();
+    if(name==="Тараз"){ctx.fillStyle="rgba(22,35,61,.72)";const tw0=ctx.measureText(name).width;ctx.fillRect(x+6,y+5,tw0+8,17);ctx.fillStyle="#e8ebf4";ctx.fillText(name,x+10,y+18);continue;}
     const tw = ctx.measureText(name).width;
-    ctx.fillStyle="rgba(30,22,64,.72)"; ctx.fillRect(x+6,y-8,tw+8,15);
+    ctx.fillStyle="rgba(22,35,61,.72)"; ctx.fillRect(x+6,y-8,tw+8,15);
     ctx.fillStyle="#e8ebf4"; ctx.fillText(name,x+10,y+3);
   }
-  ctx.beginPath(); path({type:"Sphere"}); ctx.strokeStyle="rgba(190,170,255,.4)"; ctx.lineWidth=1; ctx.stroke();
+  ctx.beginPath(); path({type:"Sphere"}); ctx.strokeStyle="rgba(170,195,240,.4)"; ctx.lineWidth=1; ctx.stroke();
 }
 
 let dragging=false, anim=null, moved=0;
