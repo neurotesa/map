@@ -58,3 +58,23 @@ button{font-family:var(--body)}
   .side nav a[aria-current="page"]{background:var(--a-ink);color:#fff}
 }
 @media print{.side{display:none}body{display:block}}
+
+/* Палитра как на обложке Atria: насыщенный сиреневый градиент и стеклянные карточки */
+
+.side .brand i{background:var(--a-acc)!important;color:var(--on-acc)!important}
+.years button[aria-pressed="true"],.bt button[aria-pressed="true"]{background:var(--press-bg)!important;color:var(--press-fg)!important;border-color:var(--press-bg)!important}
+.side nav a[aria-current="page"]::before{background:var(--dot)!important}
+#pos{accent-color:var(--dot)!important}
+:root{--a-ink:#392E76;--a-mut:#6F62B8;--a-bg:#D8D1F8;--a-in:rgba(255,255,255,.55);--a-line:rgba(255,255,255,.85);--a-card:rgba(255,255,255,.5);--a-acc:#7A63E8;--on-acc:#fff;--press-bg:#392E76;--press-fg:#fff;--dot:#7A63E8;
+--heavy:#7A63E8;--heavy-soft:rgba(122,99,232,.2);--nep:#9AA9F0;--nep-soft:rgba(154,169,240,.22);--plu:#392E76;--plu-soft:rgba(57,46,118,.12);--luck:#E8A25F;--luck-soft:rgba(232,162,95,.24);--chg:#E882B4;--chg-soft:rgba(232,130,180,.2);--now:#5B6BE8;--home:#4FA89A;--love:#E06BA3;--matrix:#C08A2E;--retro:#A99DE0;--retro-soft:rgba(255,255,255,.3)}
+html{background:linear-gradient(180deg,#BDB1F1 0,#D8D1F8 700px,#EDEAFD 1600px,#EDEAFD 100%)!important;min-height:100%}
+body{background:transparent!important}
+.side{background:rgba(255,255,255,.35)!important;border-right:1px solid rgba(255,255,255,.7)!important;backdrop-filter:blur(18px)}
+.side .brand i{background:#392E76!important;color:#fff!important}
+.side .me{background:rgba(255,255,255,.55)!important}.side .me .av{background:#C4B8F5!important;color:#392E76!important}
+.side nav a{color:#5A4DA0!important}.side nav a:hover{background:rgba(255,255,255,.5)!important}
+.side nav a[aria-current="page"]{background:#fff!important;color:#392E76!important;box-shadow:0 4px 14px rgba(57,46,118,.08)}
+.side .grp,.side .foot{color:#8A7DCC!important}
+.card,.chart,.panel,.info,.pic,.month{background:rgba(255,255,255,.5)!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 10px 30px rgba(57,46,118,.08)!important;backdrop-filter:blur(14px)}
+.card{background:rgba(255,255,255,.72)!important}
+.zoom button,.years button,.bt button,.legend button.tg{background:rgba(255,255,255,.6)!important;border-color:rgba(255,255,255,.9)!important}
