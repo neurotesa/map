@@ -180,3 +180,7 @@ header h1,.ysec,.wrap h2{color:#1E2E4C!important}
 .ytabs button[aria-selected="true"]{background:linear-gradient(135deg,#2F8FE8,#5BAEF5)!important}
 .side .brand i{background:linear-gradient(135deg,#2F8FE8,#5BAEF5)!important}
 .arc .num,.sf button{background:linear-gradient(135deg,#2F8FE8,#5BAEF5)!important}
+
+/* фон: чуть темнее сверху */
+html,body{background:linear-gradient(180deg,#EEF2F8 0,#FFFFFF 720px) #fff no-repeat!important}
+@media (min-width:901px){body{background:linear-gradient(180deg,#EEF2F8 0,#FFFFFF 720px) #fff no-repeat!important}}
