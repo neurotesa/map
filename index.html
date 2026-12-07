@@ -80,6 +80,7 @@ header h1{font-size:clamp(28px,3.6vw,40px)!important}
 .zoom output{font-family:var(--body);font-weight:700;color:var(--a-ink)}
 .years button[aria-pressed="true"],.bt button[aria-pressed="true"]{background:var(--a-ink)!important;color:#fff!important;border-color:var(--a-ink)!important}
 
+:root{--heavy:#E5484D;--heavy-soft:rgba(229,72,77,.14);--plu:#A3243B;--plu-soft:rgba(163,36,59,.12);--nep:#6FB8F0;--nep-soft:rgba(111,184,240,.18);--luck:#3DB86B;--luck-soft:rgba(61,184,107,.16);--chg:#F0B90B;--chg-soft:rgba(240,185,11,.16)}
 #pos{display:none!important}
 .chart,.yblock .card,.yblock .month{background:#fff!important;backdrop-filter:none!important}
 .yblock{display:flex;flex-direction:column;gap:18px;margin-top:8px}
@@ -213,8 +214,8 @@ function render(){
   const g=el("g",{"clip-path":"url(#cp)"});
   const E=(tag,attrs,txt)=>el(tag,attrs,txt,g);
   const fit=(t,wd)=>t.length*6.4+8<wd;
-  el("text",{x:2,y:20,style:"font-size:10px;fill:var(--matrix)"},"год");
-  el("text",{x:2,y:40,style:"font-size:10px;fill:var(--matrix)"},"возраст");
+  el("text",{x:2,y:20,style:"font-size:10px;font-weight:600;fill:#7A63E8"},"год");
+  el("text",{x:2,y:40,style:"font-size:10px;font-weight:600;fill:#7A63E8"},"возраст");
   // matrix
   for(const [a,b,t,op,col,tp] of BANDS){ if(!vis(a,b))continue;
     const xa=X(a),wd=X(b)-xa-1; const rr=E("rect",{x:xa,y:8,width:wd,height:16,rx:3,fill:col,opacity:op}); rr.dataset.tip=tp; rr.style.cursor="help";
@@ -234,7 +235,7 @@ function render(){
   let ry=50;
   for(const k of ["work","home","love"]){
     const [c,nm]=WINC[k];
-    el("text",{x:2,y:ry+11,style:"font-size:10px;fill:"+c},nm);
+    el("text",{x:2,y:ry+11,style:"font-size:10px;font-weight:600;fill:#7A63E8"},nm);
     for(const [a,b,best,why] of WIN[k]){ if(!vis(a,b)||!ON.win)continue;
       const xa=X(a), wd=Math.max(3,X(b)-xa);
       const r=E("rect",{x:xa,y:ry,width:wd,height:14,rx:3,fill:c,opacity:best?.95:.45});
