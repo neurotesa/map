@@ -160,7 +160,7 @@ header h1,.ysec,.wrap h2{color:#1E2E4C!important}
     color:#fff!important;animation:atriaText .6s ease both;
   }
   .side nav a[aria-current="page"]::before{
-    content:""!important;display:block!important;position:absolute;left:0;top:0;bottom:0;width:100%;z-index:-1;
+    content:""!important;display:block!important;position:absolute;left:0;top:0;bottom:0;height:auto!important;width:100%;margin:0!important;z-index:-1;
     background:#2F8FE8!important;border-radius:0 14px 14px 0!important;opacity:1!important;
     animation:atriaFlow .65s cubic-bezier(.25,.9,.25,1.08) both;
   }
