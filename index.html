@@ -216,26 +216,26 @@ header .eyebrow,header .sub,.wrap>.note,#legend+.legend,#legend+.legend span{col
 .side{background:#FFFFFF!important}
 @media (min-width:901px){body{background:linear-gradient(to right,#FFFFFF 251px,#E4E5E9 251px,#E4E5E9 252px,transparent 252px),linear-gradient(180deg,#CEC3F6 0,#E5DFFB 900px,#F7F5FE 100%)!important}}
 
-/* ash gray фон, powder карточки, tangelo панель */
-html{background:#A3C1BF!important}
-.side{background:#EA4501!important;border-color:#EA4501!important}
-@media (min-width:901px){body{background:linear-gradient(to right,#EA4501 252px,#A3C1BF 252px)!important}}
-body{background:#A3C1BF}
-.side .brand{color:#FFFFEB!important}
-.side .brand i{background:#FFFFEB!important;color:#EA4501!important}
-.side .me{background:rgba(255,255,235,.14)!important}.side .me b{color:#FFFFEB!important}.side .me span{color:rgba(255,255,235,.75)!important}
-.side .me .av{background:#FFFFEB!important;color:#EA4501!important}
-.side .grp,.side .foot{color:rgba(255,255,235,.6)!important}
-.side nav a{color:rgba(255,255,235,.85)!important}
-.side nav a::before{background:rgba(255,255,235,.45)!important}
-.side nav a:hover{background:rgba(255,255,235,.12)!important;color:#FFFFEB!important}
-.side nav a[aria-current="page"]{background:#FFFFEB!important;color:#EA4501!important}
+/* всё белое, только рамки */
+html,body{background:#fff!important}
+.side{background:#fff!important;border-right:1px solid #D9DEDD!important}
+@media (min-width:901px){body{background:linear-gradient(to right,#fff 251px,#D9DEDD 251px,#D9DEDD 252px,#fff 252px)!important}}
+.side .brand{color:#1F3A37!important}
+.side .brand i{background:#fff!important;color:#EA4501!important;border:1px solid #EA4501}
+.side .me{background:#fff!important;border:1px solid #D9DEDD}.side .me b{color:#1F3A37!important}.side .me span{color:#6F7F7B!important}
+.side .me .av{background:#fff!important;color:#1F3A37!important;border:1px solid #D9DEDD}
+.side .grp,.side .foot{color:#8E9C98!important}
+.side nav a{color:#3D5552!important;border:1px solid transparent}
+.side nav a::before{background:#D9DEDD!important}
+.side nav a:hover{background:#fff!important;border-color:#D9DEDD!important;color:#1F3A37!important}
+.side nav a[aria-current="page"]{background:#fff!important;border-color:#EA4501!important;color:#EA4501!important}
 .side nav a[aria-current="page"]::before{background:#EA4501!important}
-@media (max-width:900px){.side nav a{background:rgba(255,255,235,.14)!important}}
-header .eyebrow,header .sub,.wrap>.note,#legend+.legend,#legend+.legend span{color:#2E4D49!important}
-.ytabs button[aria-selected="true"]{background:#EA4501!important;color:#fff!important}
+@media (max-width:900px){.side nav a{background:#fff!important;border-color:#D9DEDD!important}}
+header .eyebrow,header .sub,.wrap>.note,#legend+.legend,#legend+.legend span{color:#5C6E6A!important}
+.ytabs button[aria-selected="true"]{background:#fff!important;color:#EA4501!important;box-shadow:inset 0 0 0 1px #EA4501}
 header h1,.ysec,.wrap h2{color:#1F3A37!important}
-.chart,.yblock .card,.yblock .month,.zoom button,.seg,.seg button,.ysel select,.ytabs,#legend button.tg,.tip{background-color:#FFFFFF!important}
+.chart,.yblock .card,.yblock .month,.zoom button,.seg,.seg button,.ysel select,.ytabs,#legend button.tg,.tip{background-color:#fff!important;border:1px solid #D9DEDD!important;box-shadow:none!important}
+.seg button{border:0!important}.seg output{border-color:#D9DEDD!important}
 .ytabs+.summary{margin-top:-12px}
 
 .summary{gap:6px!important}
