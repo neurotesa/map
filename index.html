@@ -128,6 +128,54 @@ header .eyebrow{opacity:.85}
 @media (max-width:480px){.summary{grid-template-columns:1fr!important}}
 .tip{border-radius:12px!important;border-color:var(--a-line)!important;box-shadow:0 10px 30px rgba(59,46,122,.18)!important}
 </style>
+<style id="apple">
+/* Мой год: нейтральный стиль, цвета Apple */
+:root{--a-ink:#1D1D1F;--a-mut:#86868B;--a-bg:#F5F5F7;--a-in:#F2F2F4;--a-line:#E5E5EA;--a-card:#FFFFFF;--a-acc:#1D1D1F;--fg:#1D1D1F;--muted:#86868B;--line:#E5E5EA;--surface:#fff}
+html{background:#F5F5F7!important}
+body{display:block!important;background:#F5F5F7!important}
+/* верхнее меню как в референсе */
+.side{position:sticky!important;top:0;z-index:20;height:auto!important;flex-direction:row!important;align-items:center;gap:28px!important;padding:18px 48px!important;background:rgba(245,245,247,.85)!important;backdrop-filter:blur(16px);border:0!important;overflow:visible!important}
+.side .brand{padding:0!important;color:#1D1D1F!important}
+.side .brand i{background:#1D1D1F!important;color:#fff!important;border-radius:10px!important}
+.side .brand b{font-weight:600!important;font-size:22px!important;letter-spacing:-.03em}
+.side .me,.side .grp,.side .foot{display:none!important}
+.side nav{flex-direction:row!important;gap:8px!important;overflow-x:auto;scrollbar-width:none}
+.side nav a{background:#fff!important;color:#1D1D1F!important;font-weight:500!important;font-size:14.5px!important;padding:11px 20px!important;border-radius:10px!important;white-space:nowrap;box-shadow:none!important}
+.side nav a::before{display:none!important}
+.side nav a:hover{background:#EDEDF0!important}
+.side nav a[aria-current="page"]{background:#1D1D1F!important;color:#fff!important}
+body>.wrap{max-width:1180px!important;margin:0 auto!important;padding:8px 48px 64px!important}
+/* шапка */
+header .eyebrow{color:#86868B!important;opacity:1!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
+header h1{font-weight:500!important;letter-spacing:-.03em!important;color:#1D1D1F!important;font-size:40px!important}
+header .sub,.wrap>.note{color:#86868B!important}
+/* карточки */
+.chart,.yblock .card,.yblock .month{background:#fff!important;border:1px solid #E5E5EA!important;border-radius:14px!important;box-shadow:none!important;backdrop-filter:none!important}
+.card .k{color:#86868B!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;font-size:13px!important}
+.card .v{font-weight:600!important}
+.month h2,.wins h2,.best h2{font-weight:500!important;font-size:19px!important;color:#1D1D1F}
+.ysec{font-weight:500!important;letter-spacing:-.02em!important;color:#1D1D1F!important}
+.ev{border-top-color:#F0F0F2!important}
+.ev .d{color:#86868B}
+/* кнопки и табы */
+.zoom button,.legend button.tg,#legend button.tg{background:#fff!important;border:1px solid #E5E5EA!important;color:#1D1D1F!important;font-weight:500!important;box-shadow:none!important}
+.ysel select{background-color:#fff!important;border:1px solid #E5E5EA!important;box-shadow:none!important;color:#1D1D1F!important;font-weight:600!important}
+.ytabs{background:#fff!important;border:1px solid #E5E5EA!important;box-shadow:none!important;backdrop-filter:none!important}
+.ytabs button{color:#86868B!important;font-weight:500!important}
+.ytabs button[aria-selected="true"]{background:#1D1D1F!important;color:#fff!important}
+#legend+.legend{color:#86868B!important}
+.tip{color:#1D1D1F!important;box-shadow:0 18px 40px rgba(0,0,0,.12)!important;border:1px solid #E5E5EA!important}
+.tip b{color:#86868B!important}
+:root{--heavy:#FF3B30;--plu:#AF2C2C;--nep:#32ADE6;--luck:#34C759;--chg:#FFCC00;--now:#007AFF;--home:#30B0C7;--love:#FF2D55;--matrix:#A2845E}
+.side .brand i{border-radius:8px!important}
+.ysel select{border-radius:10px!important}
+.ytabs{border-radius:12px!important;padding:3px!important}
+.ytabs button{border-radius:9px!important}
+.tip{border-radius:12px!important}
+.card,.yblock .card{border-radius:14px!important}
+.chart{border-radius:16px!important}
+.card .v[style*="--chg"]{color:#C69200!important}
+</style>
 <aside class="side" id="side"></aside>
 <div class="wrap">
   <header>
@@ -233,28 +281,28 @@ function render(){
   const g=el("g",{"clip-path":"url(#cp)"});
   const E=(tag,attrs,txt)=>el(tag,attrs,txt,g);
   const fit=(t,wd)=>t.length*6.4+8<wd;
-  el("text",{x:2,y:20,style:"font-size:10px;font-weight:600;fill:#7A63E8"},"год");
-  el("text",{x:2,y:40,style:"font-size:10px;font-weight:600;fill:#7A63E8"},"возраст");
+  el("text",{x:2,y:20,style:"font-size:10px;font-weight:600;fill:#5856D6"},"год");
+  el("text",{x:2,y:40,style:"font-size:10px;font-weight:600;fill:#5856D6"},"возраст");
   // matrix
   for(const [bi,[a,b,t,op,col,tp]] of BANDS.entries()){ if(!vis(a,b))continue;
-    const xa=X(a)+1.5,wd=Math.max(1,X(b)-xa-1.5); const rr=E("rect",{x:xa,y:8,width:wd,height:16,rx:6,fill:bi%2?"#E4DDFB":"#EDE8FD"}); rr.dataset.tip=tp; rr.style.cursor="help";
+    const xa=X(a)+1.5,wd=Math.max(1,X(b)-xa-1.5); const rr=E("rect",{x:xa,y:8,width:wd,height:16,rx:4,fill:bi%2?"#E6E6FA":"#EFEFFC"}); rr.dataset.tip=tp; rr.style.cursor="help";
     const short=t.split(" · ")[0].replace("год ","")+(t.includes("·")?" "+t.split(" · ")[1].split(" + ")[0]:"");
     const wv=Math.min(X(b),W-R)-Math.max(xa,L);
     const lab=fit(t,wv)?t:(fit(short,wv)?short:(fit("00",wv)?t.replace("год ","").split(" ")[0]:""));
-    if(lab)E("text",{x:Math.max(xa,L)+6,y:20,style:"fill:#392E76;pointer-events:none"},lab);
+    if(lab)E("text",{x:Math.max(xa,L)+6,y:20,style:"fill:#1D1D1F;pointer-events:none"},lab);
   }
   for(const [ai,[a,b,n,nm,tp]] of AGE.entries()){ if(!vis(a,b))continue;
     const xa=X(a)+1.5,wd=Math.max(1,X(b)-xa-1.5);
-    const r=E("rect",{x:xa,y:28,width:wd,height:16,rx:6,fill:ai%2?"#E4DDFB":"#EDE8FD"}); r.dataset.tip=tp; r.style.cursor="help";
+    const r=E("rect",{x:xa,y:28,width:wd,height:16,rx:4,fill:ai%2?"#E6E6FA":"#EFEFFC"}); r.dataset.tip=tp; r.style.cursor="help";
     const full="возраст · "+n+" "+nm, mid=n+" "+nm, wv=Math.min(X(b),W-R)-Math.max(xa,L);
     const lab=fit(full,wv)?full:(fit(mid,wv)?mid:(fit(String(n),wv)?String(n):""));
-    if(lab)E("text",{x:Math.max(xa,L)+6,y:40,style:"fill:#392E76;pointer-events:none"},lab);
+    if(lab)E("text",{x:Math.max(xa,L)+6,y:40,style:"fill:#1D1D1F;pointer-events:none"},lab);
   }
   // windows strips
   let ry=50;
   for(const k of ["work","home","love"]){
     const [c,nm]=WINC[k];
-    el("text",{x:2,y:ry+11,style:"font-size:10px;font-weight:600;fill:#7A63E8"},nm);
+    el("text",{x:2,y:ry+11,style:"font-size:10px;font-weight:600;fill:#5856D6"},nm);
     for(const [a,b,best,why] of WIN[k]){ if(!vis(a,b)||!ON.win)continue;
       const xa=X(a), wd=Math.max(3,X(b)-xa);
       const r=E("rect",{x:xa,y:ry,width:wd,height:14,rx:3,fill:c,opacity:best?.95:.45});
