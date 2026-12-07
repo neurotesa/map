@@ -161,7 +161,7 @@ header h1,.ysec,.wrap h2{color:#1E2E4C!important}
   }
   .side nav a[aria-current="page"]::before{
     content:""!important;display:block!important;position:absolute;left:0;top:0;bottom:0;height:auto!important;width:100%;margin:0!important;z-index:-1;
-    background:#2F8FE8!important;border-radius:0 14px 14px 0!important;opacity:1!important;
+    background:linear-gradient(90deg,#2F8FE8 0%,#2F8FE8 12%,#5BAEF5 100%)!important;border-radius:0 14px 14px 0!important;opacity:1!important;
     
   }
   .side nav a[aria-current="page"]::after{
@@ -175,3 +175,8 @@ header h1,.ysec,.wrap h2{color:#1E2E4C!important}
 @keyframes atriaText{0%,30%{color:var(--a-ink)}100%{color:#fff}}
 @keyframes atriaFillet{from{opacity:0;transform:scaleY(.3)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.side nav a[aria-current="page"],.side nav a[aria-current="page"]::before,.side nav a[aria-current="page"]::after{animation:none!important}}
+
+/* лёгкий градиент на синем */
+.ytabs button[aria-selected="true"]{background:linear-gradient(135deg,#2F8FE8,#5BAEF5)!important}
+.side .brand i{background:linear-gradient(135deg,#2F8FE8,#5BAEF5)!important}
+.arc .num,.sf button{background:linear-gradient(135deg,#2F8FE8,#5BAEF5)!important}
