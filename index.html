@@ -263,7 +263,7 @@ function render(){
     const every=wpx>=15?1:(wpx>=9?2:4); let n=0;
     for(;t<=vb;t+=7*DAY){ if(t<va)continue; const s=new Date(t).toISOString().slice(0,10), x=X(t);
       E("line",{x1:x,x2:x,y1:T,y2:base,stroke:"var(--line)","stroke-width":.5,"stroke-dasharray":"2 3"});
-      if(n++%every===0) E("text",{x:x+2,y:T-3,style:"font-size:9px"},String(+s.slice(8)));}
+    }
   }
   const ya=new Date(va).getUTCFullYear(), yb=new Date(vb).getUTCFullYear();
   for(let y=ya;y<=yb;y++) for(let m=0;m<12;m++){
