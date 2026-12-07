@@ -317,11 +317,11 @@ function render(){
   const g=el("g",{"clip-path":"url(#cp)"});
   const E=(tag,attrs,txt)=>el(tag,attrs,txt,g);
   const fit=(t,wd)=>t.length*6.4+8<wd;
-  el("text",{x:2,y:20,style:"font-size:10px;font-weight:600;fill:#5856D6"},"год");
-  el("text",{x:2,y:40,style:"font-size:10px;font-weight:600;fill:#5856D6"},"возраст");
+  el("text",{x:2,y:20,style:"font-size:10px;font-weight:600;fill:#007AFF"},"год");
+  el("text",{x:2,y:40,style:"font-size:10px;font-weight:600;fill:#007AFF"},"возраст");
   // matrix
   for(const [bi,[a,b,t,op,col,tp]] of BANDS.entries()){ if(!vis(a,b))continue;
-    const xa=X(a)+1.5,wd=Math.max(1,X(b)-xa-1.5); const rr=E("rect",{x:xa,y:8,width:wd,height:16,rx:4,fill:bi%2?"#E6E6FA":"#EFEFFC"}); rr.dataset.tip=tp; rr.style.cursor="help";
+    const xa=X(a)+1.5,wd=Math.max(1,X(b)-xa-1.5); const rr=E("rect",{x:xa,y:8,width:wd,height:16,rx:4,fill:bi%2?"#DDEAFF":"#EAF2FF"}); rr.dataset.tip=tp; rr.style.cursor="help";
     const short=t.split(" · ")[0].replace("год ","")+(t.includes("·")?" "+t.split(" · ")[1].split(" + ")[0]:"");
     const wv=Math.min(X(b),W-R)-Math.max(xa,L);
     const lab=fit(t,wv)?t:(fit(short,wv)?short:(fit("00",wv)?t.replace("год ","").split(" ")[0]:""));
@@ -329,7 +329,7 @@ function render(){
   }
   for(const [ai,[a,b,n,nm,tp]] of AGE.entries()){ if(!vis(a,b))continue;
     const xa=X(a)+1.5,wd=Math.max(1,X(b)-xa-1.5);
-    const r=E("rect",{x:xa,y:28,width:wd,height:16,rx:4,fill:ai%2?"#E6E6FA":"#EFEFFC"}); r.dataset.tip=tp; r.style.cursor="help";
+    const r=E("rect",{x:xa,y:28,width:wd,height:16,rx:4,fill:ai%2?"#DDEAFF":"#EAF2FF"}); r.dataset.tip=tp; r.style.cursor="help";
     const full="возраст · "+n+" "+nm, mid=n+" "+nm, wv=Math.min(X(b),W-R)-Math.max(xa,L);
     const lab=fit(full,wv)?full:(fit(mid,wv)?mid:(fit(String(n),wv)?String(n):""));
     if(lab)E("text",{x:Math.max(xa,L)+6,y:40,style:"fill:#163A6B;pointer-events:none"},lab);
@@ -338,7 +338,7 @@ function render(){
   let ry=50;
   for(const k of ["work","home","love"]){
     const [c,nm]=WINC[k];
-    el("text",{x:2,y:ry+11,style:"font-size:10px;font-weight:600;fill:#5856D6"},nm);
+    el("text",{x:2,y:ry+11,style:"font-size:10px;font-weight:600;fill:#007AFF"},nm);
     for(const [a,b,best,why] of WIN[k]){ if(!vis(a,b)||!ON.win)continue;
       const xa=X(a), wd=Math.max(3,X(b)-xa);
       const r=E("rect",{x:xa,y:ry,width:wd,height:14,rx:3,fill:c,opacity:best?.95:.45});
