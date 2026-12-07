@@ -216,21 +216,26 @@ header .eyebrow,header .sub,.wrap>.note,#legend+.legend,#legend+.legend span{col
 .side{background:#FFFFFF!important}
 @media (min-width:901px){body{background:linear-gradient(to right,#FFFFFF 251px,#E4E5E9 251px,#E4E5E9 252px,transparent 252px),linear-gradient(180deg,#CEC3F6 0,#E5DFFB 900px,#F7F5FE 100%)!important}}
 
-/* светло-жёлтая боковая панель, лавандовая страница */
-.side{background:#FBF2D5!important;border-color:#FBF2D5!important}
-@media (min-width:901px){body{background:linear-gradient(to right,#FBF2D5 252px,transparent 252px),linear-gradient(180deg,#CEC3F6 0,#E5DFFB 900px,#F7F5FE 100%)!important}}
-.side .brand{color:#2A2063!important}
-.side .brand i{background:#2A2063!important;color:#FBF2D5!important}
-.side .me{background:#F5E6BA!important}.side .me b{color:#2A2063!important}.side .me span{color:#8A7A52!important}
-.side .me .av{background:#EDD796!important;color:#2A2063!important}
-.side .grp{color:#A8955F!important}.side .foot{color:#C2B07A!important}
-.side nav a{color:#4A3F7A!important}
-.side nav a::before{background:#D8C48C!important}
-.side nav a:hover{background:#F6E9C2!important;color:#2A2063!important}
-.side nav a[aria-current="page"]{background:#F2DFA6!important;color:#2A2063!important}
-.side nav a[aria-current="page"]::before{background:#2A2063!important}
-@media (max-width:900px){.side nav a{background:#F5E6BA!important}.side nav a[aria-current="page"]{background:#2A2063!important;color:#FBF2D5!important}}
-
+/* ash gray фон, powder карточки, tangelo панель */
+html{background:#A3C1BF!important}
+.side{background:#EA4501!important;border-color:#EA4501!important}
+@media (min-width:901px){body{background:linear-gradient(to right,#EA4501 252px,#A3C1BF 252px)!important}}
+body{background:#A3C1BF}
+.side .brand{color:#FFFFEB!important}
+.side .brand i{background:#FFFFEB!important;color:#EA4501!important}
+.side .me{background:rgba(255,255,235,.14)!important}.side .me b{color:#FFFFEB!important}.side .me span{color:rgba(255,255,235,.75)!important}
+.side .me .av{background:#FFFFEB!important;color:#EA4501!important}
+.side .grp,.side .foot{color:rgba(255,255,235,.6)!important}
+.side nav a{color:rgba(255,255,235,.85)!important}
+.side nav a::before{background:rgba(255,255,235,.45)!important}
+.side nav a:hover{background:rgba(255,255,235,.12)!important;color:#FFFFEB!important}
+.side nav a[aria-current="page"]{background:#FFFFEB!important;color:#EA4501!important}
+.side nav a[aria-current="page"]::before{background:#EA4501!important}
+@media (max-width:900px){.side nav a{background:rgba(255,255,235,.14)!important}}
+header .eyebrow,header .sub,.wrap>.note,#legend+.legend,#legend+.legend span{color:#2E4D49!important}
+.ytabs button[aria-selected="true"]{background:#EA4501!important;color:#fff!important}
+header h1,.ysec,.wrap h2{color:#1F3A37!important}
+.chart,.yblock .card,.yblock .month,.zoom button,.seg,.seg button,.ysel select,.ytabs,#legend button.tg,.tip{background-color:#FFFFEB!important}
 .ytabs+.summary{margin-top:-12px}
 
 .summary{gap:6px!important}
