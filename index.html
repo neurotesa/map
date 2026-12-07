@@ -270,7 +270,7 @@ function render(){
     const pts=[]; for(let i=i0;i<=i1;i+=stepN) pts.push([X(CT[i]),base-DATA.curve[i][idx]*(H-8)]);
     const d="M"+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L");
     E("path",{d:d+`L${pts[pts.length-1][0]},${base}L${pts[0][0]},${base}Z`,fill:soft,"pointer-events":"none"});
-    E("path",{d,fill:"none",stroke:color,"stroke-width":2,"stroke-linejoin":"round","pointer-events":"none"});
+    E("path",{d,fill:"none",stroke:color,"stroke-width":1.2,"stroke-linejoin":"round","pointer-events":"none"});
     hits.push([d,idx,name]);
   }
   if(ON.lu)area(4,"var(--luck)","var(--luck-soft)","Удача: Юпитер и мягкие касания"); if(ON.ne)area(2,"var(--nep)","var(--nep-soft)","Нептун — туман, неясность"); if(ON.pl)area(3,"var(--plu)","var(--plu-soft)","Плутон — кризис, перестройка"); if(ON.sa)area(1,"var(--heavy)","var(--heavy-soft)","Сатурн — давление, ограничения"); if(ON.ch)area(5,"var(--chg)","var(--chg-soft)","Перемены: Уран, затмения");
@@ -289,7 +289,7 @@ function render(){
   }
   // today
   const today=Date.now();
-  if(today>=va&&today<=vb){ const x=X(today); E("line",{x1:x,x2:x,y1:T-6,y2:base,stroke:"var(--now)","stroke-width":2,"stroke-dasharray":"4 3"}); const th=E("line",{x1:x,x2:x,y1:T-6,y2:base,stroke:"transparent","stroke-width":12,"pointer-events":"stroke"}); th.dataset.tip="Сегодня · "+ru(new Date(today).toISOString().slice(0,10)); }
+  if(today>=va&&today<=vb){ const x=X(today); E("line",{x1:x,x2:x,y1:T-6,y2:base,stroke:"var(--now)","stroke-width":1.2,"stroke-dasharray":"4 3"}); const th=E("line",{x1:x,x2:x,y1:T-6,y2:base,stroke:"transparent","stroke-width":12,"pointer-events":"stroke"}); th.dataset.tip="Сегодня · "+ru(new Date(today).toISOString().slice(0,10)); }
   // events
   const nRows = labels ? 10 : 4, step = labels ? 21 : 16;
   const used=Array.from({length:nRows},()=>[]); let maxY=base+40;
