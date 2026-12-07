@@ -227,19 +227,19 @@ function render(){
   el("text",{x:2,y:20,style:"font-size:10px;font-weight:600;fill:#7A63E8"},"год");
   el("text",{x:2,y:40,style:"font-size:10px;font-weight:600;fill:#7A63E8"},"возраст");
   // matrix
-  for(const [a,b,t,op,col,tp] of BANDS){ if(!vis(a,b))continue;
-    const xa=X(a),wd=X(b)-xa-1; const rr=E("rect",{x:xa,y:8,width:wd,height:16,rx:3,fill:col,opacity:op}); rr.dataset.tip=tp; rr.style.cursor="help";
+  for(const [bi,[a,b,t,op,col,tp]] of BANDS.entries()){ if(!vis(a,b))continue;
+    const xa=X(a)+1.5,wd=Math.max(1,X(b)-xa-1.5); const rr=E("rect",{x:xa,y:8,width:wd,height:16,rx:6,fill:bi%2?"#E4DDFB":"#EDE8FD"}); rr.dataset.tip=tp; rr.style.cursor="help";
     const short=t.split(" · ")[0].replace("год ","")+(t.includes("·")?" "+t.split(" · ")[1].split(" + ")[0]:"");
     const wv=Math.min(X(b),W-R)-Math.max(xa,L);
     const lab=fit(t,wv)?t:(fit(short,wv)?short:(fit("00",wv)?t.replace("год ","").split(" ")[0]:""));
-    if(lab)E("text",{x:Math.max(xa,L)+4,y:20,style:"fill:var(--fg);pointer-events:none"},lab);
+    if(lab)E("text",{x:Math.max(xa,L)+6,y:20,style:"fill:#392E76;pointer-events:none"},lab);
   }
-  for(const [a,b,n,nm,tp] of AGE){ if(!vis(a,b))continue;
-    const xa=X(a),wd=X(b)-xa-1;
-    const r=E("rect",{x:xa,y:28,width:wd,height:16,rx:3,fill:"var(--matrix)",opacity:.14}); r.dataset.tip=tp; r.style.cursor="help";
+  for(const [ai,[a,b,n,nm,tp]] of AGE.entries()){ if(!vis(a,b))continue;
+    const xa=X(a)+1.5,wd=Math.max(1,X(b)-xa-1.5);
+    const r=E("rect",{x:xa,y:28,width:wd,height:16,rx:6,fill:ai%2?"#E4DDFB":"#EDE8FD"}); r.dataset.tip=tp; r.style.cursor="help";
     const full="возраст · "+n+" "+nm, mid=n+" "+nm, wv=Math.min(X(b),W-R)-Math.max(xa,L);
     const lab=fit(full,wv)?full:(fit(mid,wv)?mid:(fit(String(n),wv)?String(n):""));
-    if(lab)E("text",{x:Math.max(xa,L)+4,y:40,style:"fill:var(--fg);pointer-events:none"},lab);
+    if(lab)E("text",{x:Math.max(xa,L)+6,y:40,style:"fill:#392E76;pointer-events:none"},lab);
   }
   // windows strips
   let ry=50;
