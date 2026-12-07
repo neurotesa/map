@@ -79,6 +79,18 @@ header h1{font-size:clamp(28px,3.6vw,40px)!important}
 .zoom button:hover,.years button:hover{background:var(--a-in)}
 .zoom output{font-family:var(--body);font-weight:700;color:var(--a-ink)}
 .years button[aria-pressed="true"],.bt button[aria-pressed="true"]{background:var(--a-ink)!important;color:#fff!important;border-color:var(--a-ink)!important}
+
+.yblock{display:flex;flex-direction:column;gap:18px;margin-top:8px}
+.ysec{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--a-ink);margin:0}
+.ytabs{position:sticky;top:12px;z-index:4;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:4px;backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(57,46,118,.08)}
+.ytabs::-webkit-scrollbar{display:none}
+.ytabs button{flex:1 0 auto;font:inherit;font-family:var(--body);font-weight:700;font-size:13.5px;color:#6F62B8;background:none;border:0;border-radius:999px;padding:8px 12px;cursor:pointer}
+.ytabs button:hover{color:var(--a-ink);background:rgba(255,255,255,.5)}
+.ytabs button[aria-selected="true"]{background:#392E76;color:#fff}
+.ytabs button:focus-visible{outline:2px solid var(--a-acc);outline-offset:1px}
+.months .ysec{font-size:20px;margin:10px 0 4px}
+.ytabs{background:rgba(236,232,253,.8)}
+@media (max-width:900px){.ytabs{top:100px}}
 .ysel{position:relative;display:inline-flex}
 .ysel .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ysel select{appearance:none;-webkit-appearance:none;font:inherit;font-family:var(--body);font-weight:700;font-size:14px;color:var(--a-ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23392E76' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:8px 40px 8px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(57,46,118,.08)}
@@ -115,6 +127,9 @@ header h1{font-size:clamp(28px,3.6vw,40px)!important}
   <input type="range" id="pos" min="0" max="1000" value="0" aria-label="Положение на шкале времени">
   <div class="legend" id="legend"><button type="button" class="tg" data-k="sa" aria-pressed="true"><i class="sw" style="background:var(--heavy)"></i>Сатурн — давление, ограничения</button><button type="button" class="tg" data-k="ne" aria-pressed="true"><i class="sw" style="background:var(--nep)"></i>Нептун — туман, неясность</button><button type="button" class="tg" data-k="pl" aria-pressed="true"><i class="sw" style="background:var(--plu)"></i>Плутон — кризис, перестройка</button><button type="button" class="tg" data-k="lu" aria-pressed="true"><i class="sw" style="background:var(--luck)"></i>Удача: Юпитер и мягкие касания</button><button type="button" class="tg" data-k="ch" aria-pressed="true"><i class="sw" style="background:var(--chg)"></i>Перемены: Уран, затмения</button><button type="button" class="tg" data-k="win" aria-pressed="true"><i class="sw" style="background:var(--now)"></i>Окна: работа, дом, партнёр</button><button type="button" class="tg" data-k="ev" aria-pressed="true"><i class="sw" style="background:var(--muted);width:10px;height:10px;border-radius:50%"></i>События под графиком</button></div><div class="legend" style="margin-top:-10px;font-size:13px;color:var(--muted)"><span><i class="sw" style="background:var(--now)"></i>окно работы</span><span><i class="sw" style="background:var(--home)"></i>окно переезда и дома</span><span><i class="sw" style="background:var(--love)"></i>окно встречи партнёра</span><span><i class="sw" style="background:var(--luck);width:10px;height:10px;border-radius:50%"></i>самые удачные дни</span><span><i class="sw" style="background:var(--heavy);width:10px;height:10px;border-radius:50%"></i><i class="sw" style="background:var(--nep);width:10px;height:10px;border-radius:50%;margin-left:-2px"></i><i class="sw" style="background:var(--plu);width:10px;height:10px;border-radius:50%;margin-left:-2px"></i>самые тяжёлые дни (Сатурн, Нептун, Плутон)</span></div>
 
+  <section class="yblock" id="ypanel" role="tabpanel" aria-labelledby="yhead">
+  <h2 id="yhead" class="ysec">Год</h2>
+  <div class="ytabs" id="ytabs" role="tablist" aria-label="Годы"></div>
   <div class="summary">
     <div class="card"><div class="k">2021–2024</div><div class="v" style="color:var(--luck)">Рост и перемены</div><p>Юпитер на IC (март 2022) и на Десценденте (май 2024), Юпитер на Венере и Меркурии (2022), возвращение Сатурна в феврале 2022, Уран на Луне (2022–2023), Сатурн на IC (май 2024 – январь 2025), в 2024 Нептун подходит к Венере.</p></div>
     <div class="card"><div class="k">2025</div><div class="v" style="color:var(--heavy)">Начало тяжёлого периода</div><p>Нептун и Сатурн на Венере и Меркурии, Плутон напротив Хирона. Уран на Десценденте (5 июля и 10 ноября): резкие перемены с людьми и работодателями. Опора — Сатурн в трине к Асценденту (24 мая, 2 сентября).</p></div>
@@ -143,6 +158,7 @@ header h1{font-size:clamp(28px,3.6vw,40px)!important}
   <div class="card best" id="worst"></div>
 
   <div class="months" id="months"></div>
+  </section>
   <div class="tip" id="tip"></div>
 
   <p class="note">Окна работы, переезда и партнёра — это астрология: я посчитала их по эфемеридам, сложив поддерживающие транзиты по каждой теме (например, для работы — Юпитер на точке карьеры, на Солнце и на хозяевах карьеры и работы, Сатурн, который поддерживает карьеру; минус — Сатурн и Нептун, которые давят). Звёздочка — четыре самых сильных окна в каждой теме. Зелёные точки — точные дни самых удачных касаний Юпитера, мягких касаний Сатурна, Урана, Нептуна и Плутона к Солнцу, Луне, Венере и главным точкам. Бледная точка — удачный день на тяжёлом фоне. Красные, синие и коричневые точки — точные дни самых тяжёлых касаний Сатурна, Нептуна и Плутона (цвет — по планете) к Солнцу, Луне, Венере, Меркурию, Сатурну и главным точкам карты. Матрица — отдельная система: верхняя полоса. Возрастная линия матрицы взята с картинки матрицы: 40 лет — Мир, 41–42 — Колесница, 42–43 — Император, 43–44 — Умеренность, 45 — Колесо. Астрология не доказана — это проверка, а не приговор.</p>
@@ -292,7 +308,7 @@ function render(){
   document.getElementById("zval").textContent=scaleName();
   const pos=document.getElementById("pos"); pos.value=Math.round((va-T0)/Math.max(1,(T1-T0)-(vb-va))*1000)||0; pos.disabled=(vb-va)>=(T1-T0)-DAY;
   const yy=new Date((va+vb)/2).getUTCFullYear(), isYear=Math.abs((vb-va)/YEAR-1)<.05;
-  {const ys=document.getElementById("ysel"); ys.value=isYear&&yy>=2021&&yy<=2037?String(yy):"";}
+  {const ys=document.getElementById("ysel"); ys.value=isYear&&yy>=2021&&yy<=2037?String(yy):""; if(isYear&&yy>=2021&&yy<=2037&&window.YV_READY) yearView(yy);}
 }
 function zoomAt(f,cx){ // f<1 zoom in; cx = fraction 0..1 of view
   const c=va+(vb-va)*(cx??.5), w=(vb-va)*f; va=c-w*(cx??.5); vb=va+w; render(); }
@@ -343,22 +359,50 @@ chart.addEventListener("touchmove",e=>{
 chart.addEventListener("touchend",()=>{pinch=null;drag=null;});
 let rt; new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(render,120);}).observe(chart);
 
-// windows list
-document.getElementById("wins").innerHTML=["work","home","love"].map(k=>{
-  const [c,nm]=WINC[k], title={work:"Окна для работы",home:"Окна для переезда и дома",love:"Окна для встречи партнёра"}[k];
-  return `<div class="card"><h2 style="color:${c}">${title}</h2><ul>`+WIN[k].map(([a,b,best,why])=>`<li class="${best?"top":""}"><b>${ru(a)} – ${ru(b)}</b><br><span>${why.join("; ")}</span></li>`).join("")+`</ul></div>`;
-}).join("");
-document.getElementById("worst").innerHTML=`<h2 style="color:var(--heavy)">Самые тяжёлые дни 2027–2037</h2><ul>`+BADS.map(([d,t])=>`<li><b>${ru(d)}</b> · ${t}</li>`).join("")+`</ul>`;
-document.getElementById("best").innerHTML=`<h2 style="color:var(--luck)">Самые удачные дни 2027–2037</h2><ul>`+DOTS.map(([d,t,v,hv])=>`<li><b>${ru(d)}</b> · ${t}${hv?' <span>(на тяжёлом фоне)</span>':''}</li>`).join("")+`</ul>`;
-// month ledger
-function ledger(){
-const byM={};
-for(const e of EVENTS){(byM[e[0].slice(0,7)] ||= []).push(e);}
-document.getElementById("months").innerHTML=Object.keys(byM).sort().map(k=>{
-  const [y,m]=k.split("-");
-  return `<section class="month"><h2>${MONFULL[+m-1]} ${y}</h2>`+byM[k].map(([d,kind,t,mean])=>`<div class="ev"><div class="d">${+d.slice(8)} ${MON[+d.slice(5,7)-1]}</div><i class="dot" style="background:${COL[kind]}"></i><div><b>${t}</b> <span class="m">— ${mean}</span></div></div>`).join("")+`</section>`;
-}).join("");
+// по годам: табы, внутри — карточки периодов, окна, лучшие/тяжёлые дни и события по месяцам выбранного года
+const YS=Array.from({length:17},(_,i)=>2021+i);
+let SELY=null;
+(function tagCards(){ let last=2021;
+  document.querySelectorAll(".summary .card").forEach(c=>{
+    const ys=(c.querySelector(".k").textContent.match(/20\d\d/g)||[]).map(Number);
+    const lo=ys.length?Math.min(...ys):last, hi=ys.length?Math.max(...ys):last; last=hi;
+    c.dataset.from=lo; c.dataset.to=hi;
+  });
+})();
+const inY=(d,y)=>+d.slice(0,4)===y, ovY=(a,b,y)=>+a.slice(0,4)<=y&&+b.slice(0,4)>=y;
+function yearView(y){
+  if(y===SELY) return; SELY=y;
+  document.querySelectorAll("#ytabs button").forEach(t=>{const on=+t.dataset.y===y;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;if(on)t.scrollIntoView({block:"nearest",inline:"nearest"});});
+  document.getElementById("yhead").textContent=`${y} год`;
+  let n=0; document.querySelectorAll(".summary .card").forEach(c=>{const on=+c.dataset.from<=y&&+c.dataset.to>=y;c.hidden=!on;n+=on;});
+  document.querySelector(".summary").hidden=!n;
+  document.getElementById("wins").innerHTML=["work","home","love"].map(k=>{
+    const [c]=WINC[k], title={work:"Окна для работы",home:"Окна для переезда и дома",love:"Окна для встречи партнёра"}[k];
+    const L=WIN[k].filter(([a,b])=>ovY(a,b,y)); if(!L.length) return "";
+    return `<div class="card"><h2 style="color:${c}">${title}</h2><ul>`+L.map(([a,b,best,why])=>`<li class="${best?"top":""}"><b>${ru(a)} – ${ru(b)}</b><br><span>${why.join("; ")}</span></li>`).join("")+`</ul></div>`;
+  }).join("");
+  const W=BADS.filter(([d])=>inY(d,y)), B=DOTS.filter(([d])=>inY(d,y));
+  const wo=document.getElementById("worst"), be=document.getElementById("best");
+  wo.hidden=!W.length; be.hidden=!B.length;
+  wo.innerHTML=`<h2 style="color:var(--heavy)">Самые тяжёлые дни ${y}</h2><ul>`+W.map(([d,t])=>`<li><b>${ru(d)}</b> · ${t}</li>`).join("")+`</ul>`;
+  be.innerHTML=`<h2 style="color:var(--luck)">Самые удачные дни ${y}</h2><ul>`+B.map(([d,t,v,hv])=>`<li><b>${ru(d)}</b> · ${t}${hv?' <span>(на тяжёлом фоне)</span>':''}</li>`).join("")+`</ul>`;
+  const byM={};
+  for(const e of EVENTS){ if(inY(e[0],y)) (byM[e[0].slice(0,7)] ||= []).push(e); }
+  const ks=Object.keys(byM).sort();
+  document.getElementById("months").innerHTML=ks.length?`<h2 class="ysec">События по месяцам</h2>`+ks.map(k=>{
+    const [yy,m]=k.split("-");
+    return `<section class="month"><h2>${MONFULL[+m-1]} ${yy}</h2>`+byM[k].map(([d,kind,t,mean])=>`<div class="ev"><div class="d">${+d.slice(8)} ${MON[+d.slice(5,7)-1]}</div><i class="dot" style="background:${COL[kind]}"></i><div><b>${t}</b> <span class="m">— ${mean}</span></div></div>`).join("")+`</section>`;
+  }).join(""):"";
 }
+(function(){
+  const T=document.getElementById("ytabs");
+  T.innerHTML=YS.map(y=>`<button type="button" role="tab" data-y="${y}" aria-controls="ypanel">${y}</button>`).join("");
+  T.onclick=e=>{const b=e.target.closest("button"); if(!b) return; yearView(+b.dataset.y); showYear(+b.dataset.y);};
+  T.onkeydown=e=>{const i=YS.indexOf(SELY), d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(!d) return; e.preventDefault();
+    const y=YS[Math.min(YS.length-1,Math.max(0,i+d))]; yearView(y); showYear(y); T.querySelector(`[data-y="${y}"]`).focus();};
+})();
+window.YV_READY=1;
+function ledger(){ yearView(Math.min(Math.max(new Date().getFullYear(),2021),2037)); }
 render(); ledger();
 </script>
 
