@@ -153,27 +153,25 @@ header h1,.ysec,.wrap h2{color:#1E2E4C!important}
 @media (min-width:901px){
   .side nav a{transition:color .2s}
   .side nav a[aria-current="page"]{
-    position:relative;overflow:visible;
+    position:relative;isolation:isolate;overflow:visible;
     margin-left:-16px!important;padding-left:28px!important;
     border:0!important;border-radius:0 14px 14px 0!important;
-    color:#fff!important;
-    background:linear-gradient(#2F8FE8,#2F8FE8) no-repeat left/100% 100%!important;
-    animation:atriaFlow .7s cubic-bezier(.2,.8,.2,1) both;
+    background:transparent!important;box-shadow:none!important;
+    color:#fff!important;animation:atriaText .6s ease both;
   }
-  .side nav a[aria-current="page"]::before,
+  .side nav a[aria-current="page"]::before{
+    content:""!important;display:block!important;position:absolute;left:0;top:0;bottom:0;width:100%;z-index:-1;
+    background:#2F8FE8!important;border-radius:0 14px 14px 0!important;opacity:1!important;
+    animation:atriaFlow .65s cubic-bezier(.25,.9,.25,1.08) both;
+  }
   .side nav a[aria-current="page"]::after{
-    content:""!important;display:block!important;position:absolute;left:0;width:14px;height:14px;
-    border-radius:0!important;opacity:1!important;pointer-events:none;
-    animation:atriaFillet .45s ease-out both;
+    content:"";position:absolute;left:0;top:-14px;bottom:-14px;width:14px;z-index:-1;pointer-events:none;
+    background:radial-gradient(circle at 100% 0,transparent 13.5px,#2F8FE8 14px) left top/14px 14px no-repeat,
+               radial-gradient(circle at 100% 100%,transparent 13.5px,#2F8FE8 14px) left bottom/14px 14px no-repeat;
+    animation:atriaFillet .35s ease-out both;
   }
-  .side nav a[aria-current="page"]::before{top:-14px;background:radial-gradient(circle at 100% 0,transparent 13.5px,#2F8FE8 14px)!important}
-  .side nav a[aria-current="page"]::after{bottom:-14px;background:radial-gradient(circle at 100% 100%,transparent 13.5px,#2F8FE8 14px)!important}
 }
-@keyframes atriaFlow{
-  0%{background-size:0% 100%;color:var(--a-ink)}
-  35%{color:var(--a-ink)}
-  70%{background-size:100% 100%}
-  100%{background-size:100% 100%;color:#fff}
-}
-@keyframes atriaFillet{from{transform:scale(.2);transform-origin:left center;opacity:0}to{transform:none;opacity:1}}
+@keyframes atriaFlow{0%{width:14px;border-radius:0 7px 7px 0}100%{width:100%}}
+@keyframes atriaText{0%,30%{color:var(--a-ink)}100%{color:#fff}}
+@keyframes atriaFillet{from{opacity:0;transform:scaleY(.3)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.side nav a[aria-current="page"],.side nav a[aria-current="page"]::before,.side nav a[aria-current="page"]::after{animation:none!important}}
