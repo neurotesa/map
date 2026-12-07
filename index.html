@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a horizontal "weather strip" of the next nine months — two curves (pressure vs luck) over a month ruler, bands for retrogrades and matrix years, then the key dates as a month-by-month ledger. */
 :root{
@@ -178,6 +178,13 @@ header .sub,.wrap>.note{color:#86868B!important}
 .side nav a[aria-current="page"]{background:#F0F0F2!important;color:#1D1D1F!important;font-weight:600!important;box-shadow:none!important}
 .side nav a[aria-current="page"]::before{background:#1D1D1F!important}
 @media (max-width:900px){.side nav a{background:#F5F5F7!important}.side nav a[aria-current="page"]{background:#1D1D1F!important;color:#fff!important}}
+
+/* шрифт: Onest, чуть разреженнее; меню без жирного */
+:root{--display:"Onest",system-ui,sans-serif;--body:"Onest",system-ui,sans-serif}
+body,.side,button,select,.tip{font-family:"Onest",system-ui,sans-serif!important;letter-spacing:.012em}
+h1,h2,.ysec{letter-spacing:-.005em!important}
+.side nav a,.side nav a[aria-current="page"]{font-weight:400!important}
+.side .brand b,.side .me b{font-weight:500!important}
 </style>
 <aside class="side" id="side"></aside>
 <div class="wrap">
