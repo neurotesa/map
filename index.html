@@ -190,15 +190,14 @@ html,body,body{background:radial-gradient(900px 600px at 18% -10%,rgba(98,92,190
 body::before{content:"";position:absolute;z-index:0;pointer-events:none;top:-160px;right:0;width:840px;height:765px;background:url(img/saturn.jpg) no-repeat 0 0/1400px 765px;opacity:.32;mix-blend-mode:screen;-webkit-mask:radial-gradient(closest-side,#000 55%,transparent 100%) 0 0/1400px 765px no-repeat;mask:radial-gradient(closest-side,#000 55%,transparent 100%) 0 0/1400px 765px no-repeat}
 body>*{position:relative;z-index:1}
 
-/* жидкий переключатель в тёмном стиле: вытекает из левого края, блик по обводке */
+/* жидкий переключатель в тёмном стиле: одна фигура (SVG), вытекает из левого края, блик по обводке */
 @media (min-width:901px){
-.side nav a[aria-current="page"]{position:relative!important;overflow:visible!important;margin-left:-16px!important;padding-left:28px!important;border-radius:0 14px 14px 0!important;border:1px solid transparent!important;border-left:0!important;color:#fff!important;box-shadow:none!important;
- background:linear-gradient(90deg,#1c1d28,#20212d) padding-box,linear-gradient(115deg,rgba(255,255,255,.42),rgba(255,255,255,.07) 45%,rgba(160,155,255,.3)) border-box!important}
+.side nav a[aria-current="page"]{position:relative!important;isolation:isolate;overflow:visible!important;margin-left:-16px!important;padding-left:28px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;box-shadow:none!important}
 .side nav a[aria-current="page"]::before{position:static!important;width:7px!important;height:7px!important;border-radius:50%!important;background:#9C97F5!important;box-shadow:0 0 8px rgba(156,151,245,.8)!important}
-.side nav a[aria-current="page"]::after{display:block!important;content:""!important;position:absolute;left:0;top:-15px;bottom:-15px;width:14px;pointer-events:none;
- background:radial-gradient(circle at 100% 0,transparent 13px,rgba(255,255,255,.4) 13.5px,rgba(255,255,255,.4) 14px,#1c1d28 14.5px) left top/14px 14px no-repeat,
-            radial-gradient(circle at 100% 100%,transparent 13px,rgba(255,255,255,.12) 13.5px,rgba(255,255,255,.12) 14px,#1c1d28 14.5px) left bottom/14px 14px no-repeat}
+.side nav a[aria-current="page"]::after{display:none!important}
+.liq{position:absolute;left:0;z-index:-1;pointer-events:none;overflow:visible}
 }
+@media (max-width:900px){.liq{display:none}}
 </style>
 
 <aside class="side" id="side"></aside>
@@ -505,3 +504,26 @@ render(); ledger();
 })();
 </script>
 <script src="atria.js"></script>
+<script>
+/* жидкий переключатель: рисуем выбранный пункт и скругления одной фигурой */
+(function(){
+  var r=14,R=14,NS="http://www.w3.org/2000/svg";
+  function draw(){
+    var a=document.querySelector('.side nav a[aria-current="page"]'); if(!a) return;
+    var old=a.querySelector('.liq'); if(old) old.remove();
+    var W=a.offsetWidth,H=a.offsetHeight; if(!W) return;
+    var t=r, h=H+2*r;
+    var edge="M0,0 A"+r+","+r+" 0 0 0 "+r+","+t+" L"+(W-R)+","+t+" A"+R+","+R+" 0 0 1 "+W+","+(t+R)+" L"+W+","+(t+H-R)+" A"+R+","+R+" 0 0 1 "+(W-R)+","+(t+H)+" L"+r+","+(t+H)+" A"+r+","+r+" 0 0 0 0,"+h;
+    var svg=document.createElementNS(NS,"svg"); svg.setAttribute("class","liq");
+    svg.setAttribute("width",W); svg.setAttribute("height",h); svg.style.top=(-r)+"px";
+    svg.innerHTML='<defs><linearGradient id="liqF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b1c27"/><stop offset="1" stop-color="#21222e"/></linearGradient>'+
+      '<linearGradient id="liqS" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="'+W+'" y2="'+h+'"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#A09BFF" stop-opacity=".35"/></linearGradient></defs>'+
+      '<path d="'+edge+' Z" fill="url(#liqF)"/><path d="'+edge+'" fill="none" stroke="url(#liqS)" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+    a.appendChild(svg);
+  }
+  function go(){draw(); setTimeout(draw,300);}
+  if(document.readyState!=="loading") go(); else document.addEventListener("DOMContentLoaded",go);
+  window.addEventListener("load",draw); window.addEventListener("resize",draw);
+})();
+</script>
+
