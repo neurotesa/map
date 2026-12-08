@@ -186,8 +186,8 @@ html,body,body{background:radial-gradient(900px 600px at 18% -10%,rgba(98,92,190
 .ytabs button[aria-selected="true"]{border:1px solid transparent!important;background:linear-gradient(180deg,#2a2b39,#1d1e28) padding-box,linear-gradient(120deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 50%,rgba(160,155,255,.35)) border-box!important}
 .side .me{border:1px solid transparent!important;background:linear-gradient(180deg,#15161e,#111219) padding-box,linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,.04) 50%,rgba(255,255,255,.1)) border-box!important}
 
-/* Сатурн на фоне слева сверху */
-body::before{content:"";position:absolute;z-index:0;pointer-events:none;top:-160px;right:0;width:840px;height:765px;background:url(img/saturn.jpg) no-repeat 0 0/1400px 765px;opacity:.42;mix-blend-mode:screen;-webkit-mask:radial-gradient(closest-side,#000 55%,transparent 100%) 0 0/1400px 765px no-repeat;mask:radial-gradient(closest-side,#000 55%,transparent 100%) 0 0/1400px 765px no-repeat}
+/* звёздное небо на фоне сверху */
+body::before{content:"";position:absolute;z-index:0;pointer-events:none;top:0;left:0;right:0;height:1000px;background:url(img/stars.jpg) center top/cover no-repeat;opacity:.55;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%)}
 body>*{position:relative;z-index:1}
 
 /* жидкий переключатель в тёмном стиле: одна фигура (SVG), вытекает из левого края, блик по обводке */
