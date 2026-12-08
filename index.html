@@ -189,6 +189,16 @@ html,body,body{background:radial-gradient(900px 600px at 18% -10%,rgba(98,92,190
 /* Сатурн на фоне слева сверху */
 body::before{content:"";position:absolute;z-index:0;pointer-events:none;top:-160px;right:0;width:840px;height:765px;background:url(img/saturn.jpg) no-repeat 0 0/1400px 765px;opacity:.32;mix-blend-mode:screen;-webkit-mask:radial-gradient(closest-side,#000 55%,transparent 100%) 0 0/1400px 765px no-repeat;mask:radial-gradient(closest-side,#000 55%,transparent 100%) 0 0/1400px 765px no-repeat}
 body>*{position:relative;z-index:1}
+
+/* жидкий переключатель в тёмном стиле: вытекает из левого края, блик по обводке */
+@media (min-width:901px){
+.side nav a[aria-current="page"]{position:relative!important;overflow:visible!important;margin-left:-16px!important;padding-left:28px!important;border-radius:0 14px 14px 0!important;border:1px solid transparent!important;border-left:0!important;color:#fff!important;box-shadow:none!important;
+ background:linear-gradient(90deg,#1c1d28,#20212d) padding-box,linear-gradient(115deg,rgba(255,255,255,.42),rgba(255,255,255,.07) 45%,rgba(160,155,255,.3)) border-box!important}
+.side nav a[aria-current="page"]::before{position:static!important;width:7px!important;height:7px!important;border-radius:50%!important;background:#9C97F5!important;box-shadow:0 0 8px rgba(156,151,245,.8)!important}
+.side nav a[aria-current="page"]::after{display:block!important;content:""!important;position:absolute;left:0;top:-15px;bottom:-15px;width:14px;pointer-events:none;
+ background:radial-gradient(circle at 100% 0,transparent 13px,rgba(255,255,255,.4) 13.5px,rgba(255,255,255,.4) 14px,#1c1d28 14.5px) left top/14px 14px no-repeat,
+            radial-gradient(circle at 100% 100%,transparent 13px,rgba(255,255,255,.12) 13.5px,rgba(255,255,255,.12) 14px,#1c1d28 14.5px) left bottom/14px 14px no-repeat}
+}
 </style>
 
 <aside class="side" id="side"></aside>
