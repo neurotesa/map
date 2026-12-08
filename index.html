@@ -129,6 +129,37 @@ header .eyebrow{opacity:.85}
 .tip{border-radius:12px!important;border-color:var(--a-line)!important;box-shadow:0 10px 30px rgba(59,46,122,.18)!important}
 </style>
 <link rel="stylesheet" href="theme.css">
+<style id="dark">
+/* Мой год — тёмная тема */
+:root{--band-a:#1F2838;--band-b:#192131;--band-t:#C9D3E6;--dot-ring:#151B26;--lane-l:#6EA8FF;
+  --a-ink:#E8EDF5;--a-mut:#8B96AB;--a-bg:#0D1118;--a-in:#1A2130;--a-line:#252E3E;--a-card:#151B26;
+  --fg:#E8EDF5;--muted:#8B96AB;--line:#252E3E;--surface:#151B26;--panel:#151B26;--bg:#0D1118;color-scheme:dark}
+html,body{background:linear-gradient(180deg,#151B27 0,#0D1118 720px) #0D1118 no-repeat!important;color:#E8EDF5}
+@media (min-width:901px){body{background:linear-gradient(180deg,#151B27 0,#0D1118 720px) #0D1118 no-repeat!important}}
+.side{background:#10151E!important;border-right:1px solid #1E2634!important;box-shadow:none!important}
+.side .brand,.side .me b{color:#E8EDF5!important}
+.side .me{background:#171E2A!important;border-color:#232C3B!important}.side .me span{color:#8B96AB!important}
+.side .me .av{background:#1F2838!important;color:#E8EDF5!important;border-color:#2A3446!important}
+.side nav a{color:#B7C1D3!important}.side nav a:hover{background:#171E2A!important;color:#fff!important;border-color:transparent!important}
+.side nav a::before{background:#3A4559!important}
+.side .grp,.side .foot{color:#5F6B81!important}
+header h1,.ysec,.wrap h2,.month h2{color:#F2F5FA!important}
+header .eyebrow,header .sub,.wrap>.note,#legend+.legend,#legend+.legend span{color:#8B96AB!important}
+.chart,.yblock .card,.yblock .month{background:#151B26!important;border:1px solid #222B3A!important;box-shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35)!important}
+.card .k{color:#8B96AB!important}
+.ev{border-top-color:#212938!important}.ev .d,.ev .m{color:#8B96AB!important}.ev b{color:#E8EDF5}
+.zoom button,.seg,.seg button,.ysel select,.ytabs,#legend button.tg{background-color:#171E2A!important;border-color:#252E3E!important;color:#E8EDF5!important;box-shadow:none!important}
+.seg output{border-color:#252E3E!important;color:#E8EDF5!important}
+.ysel select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236EA8FF' stroke-width='2'/%3E%3C/svg%3E")!important}
+.ytabs button{color:#8B96AB!important}.ytabs button:hover{background:#1F2838!important;color:#fff!important}
+.ytabs{background:rgba(23,30,42,.9)!important}
+#legend button.tg[aria-pressed="false"]{background:transparent!important}
+.tip{background:#1A2130!important;color:#E8EDF5!important;border-color:#2A3446!important;box-shadow:0 18px 40px rgba(0,0,0,.5)!important}
+.tip b{color:#6EA8FF!important}
+#chart svg text{fill:#8B96AB}
+.card .v{filter:none}
+</style>
+
 <aside class="side" id="side"></aside>
 <div class="wrap">
   <header>
@@ -234,28 +265,28 @@ function render(){
   const g=el("g",{"clip-path":"url(#cp)"});
   const E=(tag,attrs,txt)=>el(tag,attrs,txt,g);
   const fit=(t,wd)=>t.length*6.4+8<wd;
-  el("text",{x:2,y:20,style:"font-size:10px;font-weight:600;fill:#24314C"},"год");
-  el("text",{x:2,y:40,style:"font-size:10px;font-weight:600;fill:#24314C"},"возраст");
+  el("text",{x:2,y:20,style:"font-size:10px;font-weight:600;fill:var(--lane-l)"},"год");
+  el("text",{x:2,y:40,style:"font-size:10px;font-weight:600;fill:var(--lane-l)"},"возраст");
   // matrix
   for(const [bi,[a,b,t,op,col,tp]] of BANDS.entries()){ if(!vis(a,b))continue;
-    const xa=X(a)+1.5,wd=Math.max(1,X(b)-xa-1.5); const rr=E("rect",{x:xa,y:8,width:wd,height:16,rx:4,fill:bi%2?"#E5EBF4":"#F0F4FA"}); rr.dataset.tip=tp; rr.style.cursor="help";
+    const xa=X(a)+1.5,wd=Math.max(1,X(b)-xa-1.5); const rr=E("rect",{x:xa,y:8,width:wd,height:16,rx:4,style:"fill:var(--band-"+(bi%2?"a":"b")+")"}); rr.dataset.tip=tp; rr.style.cursor="help";
     const short=t.split(" · ")[0].replace("год ","")+(t.includes("·")?" "+t.split(" · ")[1].split(" + ")[0]:"");
     const wv=Math.min(X(b),W-R)-Math.max(xa,L);
     const lab=fit(t,wv)?t:(fit(short,wv)?short:(fit("00",wv)?t.replace("год ","").split(" ")[0]:""));
-    if(lab)E("text",{x:Math.max(xa,L)+6,y:20,style:"fill:#24314C;pointer-events:none"},lab);
+    if(lab)E("text",{x:Math.max(xa,L)+6,y:20,style:"fill:var(--band-t);pointer-events:none"},lab);
   }
   for(const [ai,[a,b,n,nm,tp]] of AGE.entries()){ if(!vis(a,b))continue;
     const xa=X(a)+1.5,wd=Math.max(1,X(b)-xa-1.5);
-    const r=E("rect",{x:xa,y:28,width:wd,height:16,rx:4,fill:ai%2?"#E5EBF4":"#F0F4FA"}); r.dataset.tip=tp; r.style.cursor="help";
+    const r=E("rect",{x:xa,y:28,width:wd,height:16,rx:4,style:"fill:var(--band-"+(ai%2?"a":"b")+")"}); r.dataset.tip=tp; r.style.cursor="help";
     const full="возраст · "+n+" "+nm, mid=n+" "+nm, wv=Math.min(X(b),W-R)-Math.max(xa,L);
     const lab=fit(full,wv)?full:(fit(mid,wv)?mid:(fit(String(n),wv)?String(n):""));
-    if(lab)E("text",{x:Math.max(xa,L)+6,y:40,style:"fill:#24314C;pointer-events:none"},lab);
+    if(lab)E("text",{x:Math.max(xa,L)+6,y:40,style:"fill:var(--band-t);pointer-events:none"},lab);
   }
   // windows strips
   let ry=50;
   for(const k of ["work","home","love"]){
     const [c,nm]=WINC[k];
-    el("text",{x:2,y:ry+11,style:"font-size:10px;font-weight:600;fill:#24314C"},nm);
+    el("text",{x:2,y:ry+11,style:"font-size:10px;font-weight:600;fill:var(--lane-l)"},nm);
     for(const [a,b,best,why] of WIN[k]){ if(!vis(a,b)||!ON.win)continue;
       const xa=X(a), wd=Math.max(3,X(b)-xa);
       const r=E("rect",{x:xa,y:ry,width:wd,height:14,rx:3,fill:c,opacity:best?.95:.45});
@@ -309,7 +340,7 @@ function render(){
     let r=0; while(r<nRows-1 && used[r].some(([a,b])=>x<b && x+w>a)) r++;
     used[r].push([x-5.5,x+5.5]);
     const y=base+32+r*step; maxY=Math.max(maxY,y+12);
-    const c=E("circle",{cx:x,cy:y,r:4.5,fill:COL[k],stroke:"#fff","stroke-width":1.5,class:"evd"}); c.dataset.tip=`${ru(d)}\n${ttl}\n${mean}`; c.style.cursor="pointer";
+    const c=E("circle",{cx:x,cy:y,r:4.5,fill:COL[k],"stroke-width":1.5,class:"evd",style:"stroke:var(--dot-ring,#fff)"}); c.dataset.tip=`${ru(d)}\n${ttl}\n${mean}`; c.style.cursor="pointer";
   }
   svg.setAttribute("viewBox",`0 0 ${W} ${Math.max(base+40,maxY)}`); svg.style.width=W+"px";
   document.getElementById("zval").textContent=scaleName();
