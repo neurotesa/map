@@ -129,76 +129,7 @@ header .eyebrow{opacity:.85}
 .tip{border-radius:12px!important;border-color:var(--a-line)!important;box-shadow:0 10px 30px rgba(59,46,122,.18)!important}
 </style>
 <link rel="stylesheet" href="theme.css">
-<style id="dark">
-/* Мой год — тёмная тема */
-:root{--band-a:#1F2838;--band-b:#192131;--band-t:#C9D3E6;--dot-ring:#151B26;--lane-l:#6EA8FF;
-  --a-ink:#E8EDF5;--a-mut:#8B96AB;--a-bg:#0D1118;--a-in:#1A2130;--a-line:#252E3E;--a-card:#151B26;
-  --fg:#E8EDF5;--muted:#8B96AB;--line:#252E3E;--surface:#151B26;--panel:#151B26;--bg:#0D1118;color-scheme:dark}
-html,body{background:linear-gradient(180deg,#151B27 0,#0D1118 720px) #0D1118 no-repeat!important;color:#E8EDF5}
-@media (min-width:901px){body{background:linear-gradient(180deg,#151B27 0,#0D1118 720px) #0D1118 no-repeat!important}}
-.side{background:#10151E!important;border-right:1px solid #1E2634!important;box-shadow:none!important}
-.side .brand,.side .me b{color:#E8EDF5!important}
-.side .me{background:#171E2A!important;border-color:#232C3B!important}.side .me span{color:#8B96AB!important}
-.side .me .av{background:#1F2838!important;color:#E8EDF5!important;border-color:#2A3446!important}
-.side nav a{color:#B7C1D3!important}.side nav a:hover{background:#171E2A!important;color:#fff!important;border-color:transparent!important}
-.side nav a::before{background:#3A4559!important}
-.side .grp,.side .foot{color:#5F6B81!important}
-header h1,.ysec,.wrap h2,.month h2{color:#F2F5FA!important}
-header .eyebrow,header .sub,.wrap>.note,#legend+.legend,#legend+.legend span{color:#8B96AB!important}
-.chart,.yblock .card,.yblock .month{background:#151B26!important;border:1px solid #222B3A!important;box-shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35)!important}
-.card .k{color:#8B96AB!important}
-.ev{border-top-color:#212938!important}.ev .d,.ev .m{color:#8B96AB!important}.ev b{color:#E8EDF5}
-.zoom button,.seg,.seg button,.ysel select,.ytabs,#legend button.tg{background-color:#171E2A!important;border-color:#252E3E!important;color:#E8EDF5!important;box-shadow:none!important}
-.seg output{border-color:#252E3E!important;color:#E8EDF5!important}
-.ysel select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236EA8FF' stroke-width='2'/%3E%3C/svg%3E")!important}
-.ytabs button{color:#8B96AB!important}.ytabs button:hover{background:#1F2838!important;color:#fff!important}
-.ytabs{background:rgba(23,30,42,.9)!important}
-#legend button.tg[aria-pressed="false"]{background:transparent!important}
-.tip{background:#1A2130!important;color:#E8EDF5!important;border-color:#2A3446!important;box-shadow:0 18px 40px rgba(0,0,0,.5)!important}
-.tip b{color:#6EA8FF!important}
-#chart svg text{fill:#8B96AB}
-.card .v{filter:none}
-
-.side nav a[aria-current="page"]::after{display:none!important}
-.side nav a[aria-current="page"]{margin-left:0!important;padding-left:12px!important;border-radius:10px!important;animation:none!important}
-.side nav a[aria-current="page"]::before{position:static!important;width:7px!important;height:7px!important;border-radius:50%!important;margin:0!important;animation:none!important;z-index:auto!important}
-header h1{font-weight:300!important;font-size:56px!important;letter-spacing:-.03em!important}
-.ysec{font-weight:300!important;font-size:34px!important}
-
-html,body,body{background:radial-gradient(900px 600px at 18% -10%,rgba(98,92,190,.35),transparent 60%),radial-gradient(700px 500px at 95% 0%,rgba(60,90,170,.18),transparent 60%),#07080C!important}
-.side{background:rgba(14,15,22,.86)!important;border-right:1px solid rgba(255,255,255,.06)!important;backdrop-filter:blur(20px)}
-.side nav a{color:#9DA3B4!important}.side nav a::before{background:#3B3F4E!important}
-.side nav a[aria-current="page"]{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.1)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
-.side nav a[aria-current="page"]::before{background:#9C97F5!important}
-.side .me{background:rgba(255,255,255,.03)!important;border:1px solid rgba(255,255,255,.07)!important}
-.chart,.yblock .card,.yblock .month{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015))!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 40px rgba(0,0,0,.35)!important;border-radius:20px!important}
-.zoom button,.seg,.seg button,.ysel select,.ytabs,#legend button.tg{background-color:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.09)!important}
-.ytabs button[aria-selected="true"]{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06))!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
-.side .brand i{background:linear-gradient(135deg,#8C86F0,#5A6CF0)!important}
-:root{--band-a:rgba(255,255,255,.07);--band-b:rgba(255,255,255,.04);--lane-l:#9C97F5;--dot-ring:#11121a}
-
-/* блик по тонкой обводке, как у стекла */
-.chart,.yblock .card,.yblock .month{border:1px solid transparent!important;background:linear-gradient(160deg,#14151d,#0e0f15) padding-box,linear-gradient(135deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.07) 22%,rgba(255,255,255,.04) 60%,rgba(160,155,255,.28) 100%) border-box!important}
-.side nav a[aria-current="page"]{border:1px solid transparent!important;background:linear-gradient(180deg,#22232f,#17181f) padding-box,linear-gradient(120deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 45%,rgba(255,255,255,.18)) border-box!important}
-.zoom button,.seg,.ysel select,#legend button.tg,.ytabs{border:1px solid transparent!important;background:linear-gradient(180deg,#16171f,#111218) padding-box,linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.05) 50%,rgba(255,255,255,.12)) border-box!important}
-.seg button{background:transparent!important}
-.ysel select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239C97F5' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center padding-box,linear-gradient(180deg,#16171f,#111218) padding-box,linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.05) 50%,rgba(255,255,255,.12)) border-box!important}
-.ytabs button[aria-selected="true"]{border:1px solid transparent!important;background:linear-gradient(180deg,#2a2b39,#1d1e28) padding-box,linear-gradient(120deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 50%,rgba(160,155,255,.35)) border-box!important}
-.side .me{border:1px solid transparent!important;background:linear-gradient(180deg,#15161e,#111219) padding-box,linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,.04) 50%,rgba(255,255,255,.1)) border-box!important}
-
-/* звёздное небо на фоне сверху */
-body::before{content:"";position:absolute;z-index:0;pointer-events:none;top:0;left:0;right:0;height:1000px;background:url(img/stars.jpg) center top/cover no-repeat;opacity:.55;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%)}
-body>*{position:relative;z-index:1}
-
-/* жидкий переключатель в тёмном стиле: одна фигура (SVG), вытекает из левого края, блик по обводке */
-@media (min-width:901px){
-.side nav a[aria-current="page"]{position:relative!important;isolation:isolate;overflow:visible!important;margin-left:-16px!important;padding-left:28px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;box-shadow:none!important}
-.side nav a[aria-current="page"]::before{position:static!important;width:7px!important;height:7px!important;border-radius:50%!important;background:#9C97F5!important;box-shadow:0 0 8px rgba(156,151,245,.8)!important}
-.side nav a[aria-current="page"]::after{display:none!important}
-.liq{position:absolute;left:0;z-index:-1;pointer-events:none;overflow:visible}
-}
-@media (max-width:900px){.liq{display:none}}
-</style>
+<link rel="stylesheet" href="dark.css">
 
 <aside class="side" id="side"></aside>
 <div class="wrap">
@@ -504,28 +435,5 @@ render(); ledger();
 })();
 </script>
 <script src="atria.js"></script>
-<script>
-/* жидкий переключатель: рисуем выбранный пункт и скругления одной фигурой */
-(function(){
-  var r=14,R=14,NS="http://www.w3.org/2000/svg";
-  function draw(){
-    var a=document.querySelector('.side nav a[aria-current="page"]'); if(!a) return;
-    var old=a.querySelector('.liq'); if(old) old.remove();
-    var W=a.offsetWidth,H=a.offsetHeight; if(!W) return;
-    var t=r, h=H+2*r;
-    var edge="M0,0 A"+r+","+r+" 0 0 0 "+r+","+t+" L"+(W-R)+","+t+" A"+R+","+R+" 0 0 1 "+W+","+(t+R)+" L"+W+","+(t+H-R)+" A"+R+","+R+" 0 0 1 "+(W-R)+","+(t+H)+" L"+r+","+(t+H)+" A"+r+","+r+" 0 0 0 0,"+h;
-    var svg=document.createElementNS(NS,"svg"); svg.setAttribute("class","liq");
-    svg.setAttribute("width",W); svg.setAttribute("height",h); svg.style.top=(-r)+"px";
-    svg.innerHTML='<defs><linearGradient id="liqF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b1c27"/><stop offset="1" stop-color="#21222e"/></linearGradient>'+
-      '<linearGradient id="liqS" gradientUnits="userSpaceOnUse" x1="'+W+'" y1="0" x2="0" y2="'+h+'"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#A09BFF" stop-opacity=".2"/></linearGradient></defs>'+
-      '<path d="'+edge+' Z" fill="url(#liqF)"/><path d="'+edge+'" fill="none" stroke="url(#liqS)" stroke-width="1" vector-effect="non-scaling-stroke"/>';
-    a.appendChild(svg);
-  }
-  function go(){draw(); setTimeout(draw,300);}
-  if(document.readyState!=="loading") go(); else document.addEventListener("DOMContentLoaded",go);
-  window.addEventListener("load",draw); window.addEventListener("resize",draw); window.addEventListener("hashchange",function(){setTimeout(draw,0)});
-  /* меню перерисовывается при выборе пункта — возвращаем фигуру, если её нет */
-  new MutationObserver(function(){var a=document.querySelector('.side nav a[aria-current="page"]'); if(a&&!a.querySelector('.liq')) draw();}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-current"]});
-})();
-</script>
+<script src="dark.js"></script>
 

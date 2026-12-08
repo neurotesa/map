@@ -85,6 +85,7 @@ input:disabled{background:var(--in);color:#A3AEC2;cursor:not-allowed}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:520px){.page{padding:24px 14px 40px}.card{padding:22px 18px}.row{grid-template-columns:1fr}.seg{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
 </style>
+<link rel="stylesheet" href="dark.css">
 </head>
 <body>
 <main class="page">
@@ -200,5 +201,6 @@ function fillSummary(){
     if(h.startsWith("s3")){fillSummary();show("s3");}else show("s2");return;}
   show("s1");})();
 </script>
+<script src="dark.js"></script>
 </body>
 </html>
