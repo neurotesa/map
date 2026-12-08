@@ -156,14 +156,11 @@ header h1,.ysec,.wrap h2{color:#1E2E4C!important}
     position:relative;isolation:isolate;overflow:visible;
     margin-left:-16px!important;padding-left:28px!important;
     border:0!important;border-radius:0 14px 14px 0!important;
-    background:transparent!important;box-shadow:none!important;
+    background:linear-gradient(90deg,#2F8FE8 0%,#2F8FE8 12%,#5BAEF5 100%)!important;box-shadow:none!important;
     color:#fff!important;
   }
-  .side nav a[aria-current="page"]::before{
-    content:""!important;display:block!important;position:absolute;left:0;top:0;bottom:0;height:auto!important;width:100%;margin:0!important;z-index:-1;
-    background:linear-gradient(90deg,#2F8FE8 0%,#2F8FE8 12%,#5BAEF5 100%)!important;border-radius:0 14px 14px 0!important;opacity:1!important;
-    
-  }
+  .side nav a[aria-current="page"]::before{position:static!important;width:7px!important;height:7px!important;border-radius:50%!important;background:#fff!important;opacity:1!important;margin:0!important}
+
   .side nav a[aria-current="page"]::after{
     content:"";position:absolute;left:0;top:-14px;bottom:-14px;width:14px;z-index:-1;pointer-events:none;
     background:radial-gradient(circle at 100% 0,transparent 13.5px,#2F8FE8 14px) left top/14px 14px no-repeat,
