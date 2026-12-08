@@ -166,7 +166,7 @@ header h1{font-weight:300!important;font-size:56px!important;letter-spacing:-.03
 .ysec{font-weight:300!important;font-size:34px!important}
 
 html,body,body{background:radial-gradient(900px 600px at 18% -10%,rgba(98,92,190,.35),transparent 60%),radial-gradient(700px 500px at 95% 0%,rgba(60,90,170,.18),transparent 60%),#07080C!important}
-.side{background:rgba(14,15,22,.7)!important;border-right:1px solid rgba(255,255,255,.06)!important;backdrop-filter:blur(20px)}
+.side{background:rgba(14,15,22,.86)!important;border-right:1px solid rgba(255,255,255,.06)!important;backdrop-filter:blur(20px)}
 .side nav a{color:#9DA3B4!important}.side nav a::before{background:#3B3F4E!important}
 .side nav a[aria-current="page"]{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.1)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
 .side nav a[aria-current="page"]::before{background:#9C97F5!important}
@@ -523,7 +523,9 @@ render(); ledger();
   }
   function go(){draw(); setTimeout(draw,300);}
   if(document.readyState!=="loading") go(); else document.addEventListener("DOMContentLoaded",go);
-  window.addEventListener("load",draw); window.addEventListener("resize",draw);
+  window.addEventListener("load",draw); window.addEventListener("resize",draw); window.addEventListener("hashchange",function(){setTimeout(draw,0)});
+  /* меню перерисовывается при выборе пункта — возвращаем фигуру, если её нет */
+  new MutationObserver(function(){var a=document.querySelector('.side nav a[aria-current="page"]'); if(a&&!a.querySelector('.liq')) draw();}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-current"]});
 })();
 </script>
 
